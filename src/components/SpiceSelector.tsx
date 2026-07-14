@@ -1,4 +1,5 @@
-import { spices, type Spice } from '../data/spices';
+import { Chip } from '../design-system';
+import { spices } from '../data/spices';
 
 interface Props {
   selected: string[];
@@ -27,12 +28,13 @@ export default function SpiceSelector({ selected, suggested = [], onChange }: Pr
           </p>
           <div className="flex flex-wrap gap-2">
             {suggestedSpices.map(spice => (
-              <SpiceChip
+              <Chip
                 key={spice.slug}
-                spice={spice}
+                label={spice.name}
+                icon={spice.emoji}
                 selected={selected.includes(spice.slug)}
                 highlighted
-                onToggle={() => toggle(spice.slug)}
+                onClick={() => toggle(spice.slug)}
               />
             ))}
           </div>
@@ -44,45 +46,17 @@ export default function SpiceSelector({ selected, suggested = [], onChange }: Pr
         </p>
         <div className="flex flex-wrap gap-2">
           {otherSpices.map(spice => (
-            <SpiceChip
+            <Chip
               key={spice.slug}
-              spice={spice}
+              label={spice.name}
+              icon={spice.emoji}
               selected={selected.includes(spice.slug)}
               highlighted={false}
-              onToggle={() => toggle(spice.slug)}
+              onClick={() => toggle(spice.slug)}
             />
           ))}
         </div>
       </div>
     </div>
-  );
-}
-
-function SpiceChip({
-  spice,
-  selected,
-  highlighted,
-  onToggle,
-}: {
-  spice: Spice;
-  selected: boolean;
-  highlighted: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border transition-all cursor-pointer ${
-        selected
-          ? 'bg-cosmos text-parchment border-cosmos'
-          : highlighted
-          ? 'bg-lavender/20 text-cosmos border-lavender/40 hover:border-lavender'
-          : 'bg-parchment text-cosmos border-lavender/20 hover:border-lavender/60'
-      }`}
-    >
-      <span aria-hidden="true">{spice.emoji}</span>
-      {spice.name}
-    </button>
   );
 }

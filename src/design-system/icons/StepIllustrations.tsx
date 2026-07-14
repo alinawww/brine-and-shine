@@ -121,6 +121,7 @@ const ILLUS: Record<string, () => ReactElement> = {
   eatEnjoy:      EatEnjoy,
 };
 
+/** A hand-drawn illustration for one step of the pickling process, looked up by step id. @category Decorative */
 export function StepIllustration({ id }: { id: string }) {
   const Illus = ILLUS[id];
   if (!Illus) return null;

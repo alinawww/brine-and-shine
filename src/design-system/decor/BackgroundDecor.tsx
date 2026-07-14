@@ -24,6 +24,7 @@ const GLYPH_DATA: GlyphDatum[] = [
   { top: '90%', left: '50%', size: 18, delay: 6 },
 ];
 
+/** A fixed full-page decorative layer of soft blobs, dashed orbits, and floating glyphs. @category Decorative */
 export function BackgroundDecor() {
   return (
     <div

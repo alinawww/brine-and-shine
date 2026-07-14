@@ -405,6 +405,7 @@ const ICON_MAP: Record<string, FC<IconProps>> = {
   romanianCauli: RomanianCauliflowerIcon,
 };
 
+/** A hand-drawn vegetable/ferment icon, looked up by ingredient name. @category Decorative */
 export function IngredientIcon({ name, color, size }: { name: string } & IconProps) {
   const Icon = ICON_MAP[name];
   if (!Icon) return null;
