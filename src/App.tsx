@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
-import { SvgDefs } from './components/SvgDefs';
+import { SvgDefs } from './design-system/decor/SvgDefs';
 import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import Home from './pages/Home';

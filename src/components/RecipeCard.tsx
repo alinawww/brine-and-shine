@@ -1,3 +1,4 @@
+import { DarkPanel, PanelSectionLabel, StatBox, Pill } from '../design-system';
 import { spicesBySlug } from '../data/spices';
 import type { ScaledRecipe } from '../utils/scaleRecipe';
 
@@ -177,25 +178,26 @@ export default function RecipeCard({
 }: RecipeCardProps) {
   if (!scaledRecipe) {
     return (
-      <div style={{
-        background: '#2A1A4E', borderRadius: 24, padding: 32,
-        display: 'flex', flexDirection: 'column', alignItems: 'center',
-        justifyContent: 'center', minHeight: 220, textAlign: 'center',
-      }}>
-        <span style={{ fontSize: 48, marginBottom: 16 }}>🫙</span>
-        <p style={{
-          fontFamily: 'var(--font-body)', fontSize: 16, fontWeight: 600,
-          color: 'rgba(253,244,227,0.6)', marginBottom: 6,
+      <DarkPanel>
+        <div style={{
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          justifyContent: 'center', minHeight: 220, textAlign: 'center',
         }}>
-          Your recipe will appear here
-        </p>
-        <p style={{
-          fontFamily: 'var(--font-body)', fontSize: 13,
-          color: 'rgba(253,244,227,0.35)',
-        }}>
-          Pick an ingredient to get started
-        </p>
-      </div>
+          <span style={{ fontSize: 48, marginBottom: 16 }}>🫙</span>
+          <p style={{
+            fontFamily: 'var(--font-body)', fontSize: 16, fontWeight: 600,
+            color: 'rgba(253,244,227,0.6)', marginBottom: 6,
+          }}>
+            Your recipe will appear here
+          </p>
+          <p style={{
+            fontFamily: 'var(--font-body)', fontSize: 13,
+            color: 'rgba(253,244,227,0.35)',
+          }}>
+            Pick an ingredient to get started
+          </p>
+        </div>
+      </DarkPanel>
     );
   }
 
@@ -206,7 +208,7 @@ export default function RecipeCard({
   });
 
   return (
-    <div style={{ background: '#2A1A4E', borderRadius: 24, padding: 32 }}>
+    <DarkPanel>
 
       {/* Header */}
       <div style={{
@@ -264,27 +266,14 @@ export default function RecipeCard({
       )}
 
       <div style={{ marginBottom: 8 }}>
-        <span style={{
-          background: '#D4E842', color: '#2A1A4E',
-          fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-          textTransform: 'uppercase', letterSpacing: '0.08em',
-          padding: '4px 12px', borderRadius: 999,
-        }}>
-          Scaled for {grams}g
-        </span>
+        <Pill variant="lime">Scaled for {grams}g</Pill>
       </div>
 
       <div style={{ marginTop: 20 }} />
 
       {/* Brine */}
       <div style={{ marginBottom: 24 }}>
-        <p style={{
-          fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 700,
-          textTransform: 'uppercase', color: '#D4E842',
-          letterSpacing: '0.08em', marginBottom: 12,
-        }}>
-          🧪 Brine
-        </p>
+        <PanelSectionLabel>🧪 Brine</PanelSectionLabel>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
           {renderLines(scaledRecipe.brine, 'rb')}
         </div>
@@ -294,13 +283,7 @@ export default function RecipeCard({
 
       {/* Aromatics with spice diff */}
       <div style={{ marginBottom: 24 }}>
-        <p style={{
-          fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 700,
-          textTransform: 'uppercase', color: '#D4E842',
-          letterSpacing: '0.08em', marginBottom: 12,
-        }}>
-          🌿 Aromatics
-        </p>
+        <PanelSectionLabel>🌿 Aromatics</PanelSectionLabel>
         <AromaticsDiff aromatics={scaledRecipe.aromatics} selectedSpices={selectedSpices} suggestedSpices={suggestedSpices} />
         <p style={{
           fontFamily: 'var(--font-body)', fontSize: 12, fontStyle: 'italic',
@@ -314,13 +297,7 @@ export default function RecipeCard({
 
       {/* Method */}
       <div style={{ marginBottom: 28 }}>
-        <p style={{
-          fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 700,
-          textTransform: 'uppercase', color: '#D4E842',
-          letterSpacing: '0.08em', marginBottom: 12,
-        }}>
-          📋 Method
-        </p>
+        <PanelSectionLabel>📋 Method</PanelSectionLabel>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {renderLines(scaledRecipe.method, 'rm')}
         </div>
@@ -328,32 +305,10 @@ export default function RecipeCard({
 
       {/* Timeline & Pro Tip */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-        <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: 16, padding: 16 }}>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 700,
-            color: '#D4E842', marginBottom: 6,
-          }}>⏳ Ready in</p>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 13,
-            color: '#FDF4E3', lineHeight: 1.55,
-          }}>
-            {scaledRecipe.timeline}
-          </p>
-        </div>
-        <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: 16, padding: 16 }}>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 700,
-            color: '#D4E842', marginBottom: 6,
-          }}>💡 Pro Tip</p>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 13,
-            color: '#FDF4E3', lineHeight: 1.55,
-          }}>
-            {scaledRecipe.proTip}
-          </p>
-        </div>
+        <StatBox label="⏳ Ready in">{scaledRecipe.timeline}</StatBox>
+        <StatBox label="💡 Pro Tip">{scaledRecipe.proTip}</StatBox>
       </div>
 
-    </div>
+    </DarkPanel>
   );
 }

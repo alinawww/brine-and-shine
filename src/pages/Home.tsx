@@ -1,9 +1,9 @@
 import { useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { BackgroundDecor } from '../components/BackgroundDecor';
-import { StepIllustration } from '../components/TimelineIllustrations';
+import { BackgroundDecor } from '../design-system/decor/BackgroundDecor';
+import { StepIllustration } from '../design-system/icons/StepIllustrations';
 import { wavySine } from '../components/wavySine';
-import { IngredientIcon } from '../components/IngredientIcons';
+import { IngredientIcon } from '../design-system/icons/VeggieIcons';
 import { useWindowWidth } from '../hooks/useWindowWidth';
 import { useJars } from '../hooks/useJars';
 import { INGREDIENTS, READY_MADE, type GridItem } from '../data/ingredients';
