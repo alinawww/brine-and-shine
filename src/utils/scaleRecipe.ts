@@ -1,4 +1,5 @@
 import { BRINE_VARIANTS } from '../data/brineVariants'
+import { READY_MADE_RECIPES } from '../data/readyMadeRecipes'
 
 export type JarSize = 'small' | 'medium' | 'large' | 'custom'
 export type InputMode = 'weight' | 'jarsize'
@@ -70,6 +71,25 @@ export function getScaledRecipe(
     timeline:  variant.timeline,
     proTip:    variant.proTip,
     ratio,
+    grams,
+  }
+}
+
+export interface ScaledReadyMadeRecipe {
+  ingredients: string
+  spices: string
+  method: string
+  grams: number
+}
+
+export function getScaledReadyMadeRecipe(id: string, grams: number): ScaledReadyMadeRecipe | null {
+  const recipe = READY_MADE_RECIPES[id]
+  if (!recipe) return null
+
+  return {
+    ingredients: scaleRecipeText(recipe.ingredients, grams),
+    spices:      scaleRecipeText(recipe.spices, grams),
+    method:      recipe.method,
     grams,
   }
 }
