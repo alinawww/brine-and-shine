@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { BackgroundDecor } from '../components/BackgroundDecor';
 import { StepIllustration } from '../components/TimelineIllustrations';
@@ -222,6 +222,137 @@ const TIMELINE_STEPS = [
 
 const WAVY_PATH = wavySine(1000, 9, 8, 240);
 
+function StepCard({ step, index }: { step: typeof TIMELINE_STEPS[number]; index: number }) {
+  const rotate = index % 2 === 0 ? -2.5 : 2;
+  return (
+    <div style={{
+      display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
+    }}>
+      {/* Step number */}
+      <div style={{
+        width: 28, height: 28, borderRadius: '50%',
+        background: '#D4E842', border: '2px solid #2A1A4E',
+        boxShadow: '0 3px 0 0 #2A1A4E',
+        display: 'grid', placeItems: 'center',
+        fontFamily: 'var(--font-display)', fontSize: 16, color: '#2A1A4E',
+        marginBottom: 8, flexShrink: 0,
+      }}>
+        {index + 1}
+      </div>
+      {/* Illustration card */}
+      <div style={{
+        width: 96, height: 96,
+        background: '#FDF4E3',
+        border: '2px solid #2A1A4E',
+        borderRadius: 22,
+        boxShadow: '0 4px 0 0 #2A1A4E',
+        display: 'grid', placeItems: 'center',
+        marginBottom: 14,
+        transform: `rotate(${rotate}deg)`,
+        transformOrigin: 'center',
+      }}>
+        <StepIllustration id={step.id} />
+      </div>
+      {/* Label */}
+      <div style={{
+        fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 800,
+        color: '#2A1A4E', lineHeight: 1.2,
+      }}>
+        {step.label}
+      </div>
+      {/* Sub-label */}
+      <div style={{
+        fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 500,
+        color: '#7A5A9E', marginTop: 4,
+      }}>
+        {step.sub}
+      </div>
+    </div>
+  );
+}
+
+function ProcessBannerCarousel() {
+  const [index, setIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const go = (next: number) => {
+    setIndex(((next % TIMELINE_STEPS.length) + TIMELINE_STEPS.length) % TIMELINE_STEPS.length);
+  };
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    if (delta > 40) go(index - 1);
+    else if (delta < -40) go(index + 1);
+    touchStartX.current = null;
+  };
+
+  return (
+    <div>
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          gap: 8,
+        }}
+      >
+        <button
+          onClick={() => go(index - 1)}
+          aria-label="Previous step"
+          style={{
+            width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
+            background: '#FDF4E3', border: '2px solid #2A1A4E',
+            boxShadow: '0 2px 0 0 #2A1A4E',
+            display: 'grid', placeItems: 'center', cursor: 'pointer',
+            color: '#2A1A4E', fontSize: 16,
+          }}
+        >
+          ‹
+        </button>
+
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
+          <StepCard step={TIMELINE_STEPS[index]} index={index} />
+        </div>
+
+        <button
+          onClick={() => go(index + 1)}
+          aria-label="Next step"
+          style={{
+            width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
+            background: '#FDF4E3', border: '2px solid #2A1A4E',
+            boxShadow: '0 2px 0 0 #2A1A4E',
+            display: 'grid', placeItems: 'center', cursor: 'pointer',
+            color: '#2A1A4E', fontSize: 16,
+          }}
+        >
+          ›
+        </button>
+      </div>
+
+      {/* Dots */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 20 }}>
+        {TIMELINE_STEPS.map((step, i) => (
+          <button
+            key={step.id}
+            onClick={() => go(i)}
+            aria-label={`Go to step ${i + 1}: ${step.label}`}
+            style={{
+              width: i === index ? 20 : 8, height: 8, borderRadius: 999,
+              background: i === index ? '#2A1A4E' : 'rgba(42,26,78,0.2)',
+              border: 'none', padding: 0, cursor: 'pointer',
+              transition: 'all 220ms cubic-bezier(0.34,1.56,0.64,1)',
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProcessBanner({ isMobile }: { isMobile: boolean }) {
   return (
     <div style={{
@@ -229,86 +360,42 @@ function ProcessBanner({ isMobile }: { isMobile: boolean }) {
       background: '#FFF7E6',
       border: '2px dashed rgba(42,26,78,0.16)',
       borderRadius: 28,
-      padding: '40px 32px 48px',
+      padding: isMobile ? '32px 20px 36px' : '40px 32px 48px',
       position: 'relative',
       marginBottom: 8,
     }}>
-      {/* Wavy connector — sits behind the step cards */}
-      {!isMobile && (
-        <div style={{
-          position: 'absolute', left: '8%', right: '8%',
-          top: 92, height: 24, zIndex: 1, pointerEvents: 'none',
-        }}>
-          <svg
-            viewBox="0 -13 1000 26"
-            preserveAspectRatio="none"
-            style={{ width: '100%', height: '100%', overflow: 'visible' }}
-          >
-            <path d={WAVY_PATH} fill="none" stroke="#2A1A4E" strokeWidth={2.4} strokeLinecap="round" />
-          </svg>
-        </div>
-      )}
+      {isMobile ? (
+        <ProcessBannerCarousel />
+      ) : (
+        <>
+          {/* Wavy connector — sits behind the step cards */}
+          <div style={{
+            position: 'absolute', left: '8%', right: '8%',
+            top: 92, height: 24, zIndex: 1, pointerEvents: 'none',
+          }}>
+            <svg
+              viewBox="0 -13 1000 26"
+              preserveAspectRatio="none"
+              style={{ width: '100%', height: '100%', overflow: 'visible' }}
+            >
+              <path d={WAVY_PATH} fill="none" stroke="#2A1A4E" strokeWidth={2.4} strokeLinecap="round" />
+            </svg>
+          </div>
 
-      {/* Step row */}
-      <div style={{ overflowX: isMobile ? 'auto' : 'visible' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: 16,
-          position: 'relative',
-          zIndex: 2,
-          minWidth: isMobile ? 560 : 'auto',
-        }}>
-          {TIMELINE_STEPS.map((step, i) => {
-            const rotate = i % 2 === 0 ? -2.5 : 2;
-            return (
-              <div key={step.id} style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
-              }}>
-                {/* Step number */}
-                <div style={{
-                  width: 28, height: 28, borderRadius: '50%',
-                  background: '#D4E842', border: '2px solid #2A1A4E',
-                  boxShadow: '0 3px 0 0 #2A1A4E',
-                  display: 'grid', placeItems: 'center',
-                  fontFamily: 'var(--font-display)', fontSize: 16, color: '#2A1A4E',
-                  marginBottom: 8, flexShrink: 0,
-                }}>
-                  {i + 1}
-                </div>
-                {/* Illustration card */}
-                <div style={{
-                  width: 96, height: 96,
-                  background: '#FDF4E3',
-                  border: '2px solid #2A1A4E',
-                  borderRadius: 22,
-                  boxShadow: '0 4px 0 0 #2A1A4E',
-                  display: 'grid', placeItems: 'center',
-                  marginBottom: 14,
-                  transform: `rotate(${rotate}deg)`,
-                  transformOrigin: 'center',
-                }}>
-                  <StepIllustration id={step.id} />
-                </div>
-                {/* Label */}
-                <div style={{
-                  fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 800,
-                  color: '#2A1A4E', lineHeight: 1.2,
-                }}>
-                  {step.label}
-                </div>
-                {/* Sub-label */}
-                <div style={{
-                  fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 500,
-                  color: '#7A5A9E', marginTop: 4,
-                }}>
-                  {step.sub}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+          {/* Step row */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(5, 1fr)',
+            gap: 16,
+            position: 'relative',
+            zIndex: 2,
+          }}>
+            {TIMELINE_STEPS.map((step, i) => (
+              <StepCard key={step.id} step={step} index={i} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
