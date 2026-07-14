@@ -145,15 +145,11 @@ function GridCard({
           transform:  hover ? 'rotate(-8deg) scale(1.06)' : 'none',
           transition: 'transform 400ms cubic-bezier(0.34,1.56,0.64,1)',
         }}>
-          {isDrink ? (
-            <span style={{ fontSize: 64, lineHeight: 1, display: 'block' }}>{item.emoji}</span>
-          ) : (
-            <IngredientIcon
-              name={item.id}
-              color={!isReadyMade && isSalt ? '#FDF4E3' : '#2A1A4E'}
-              size={96}
-            />
-          )}
+          <IngredientIcon
+            name={item.id}
+            color={!isReadyMade && isSalt ? '#FDF4E3' : '#2A1A4E'}
+            size={96}
+          />
         </div>
       </div>
 

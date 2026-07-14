@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { drinksBySlug } from '../data/drinks';
+import { IngredientIcon } from '../design-system/icons/VeggieIcons';
 
 function ProTipCard({ text }: { text: string }) {
   const [hover, setHover] = useState(false);
@@ -58,15 +59,15 @@ export default function DrinkDetail() {
       </Link>
 
       <div className="mt-6 mb-8">
-        {/* Emoji icon */}
+        {/* Ingredient icon */}
         <div style={{
           width: 160, height: 160, borderRadius: 24,
           background: '#FDF4E3',
           border: '1.5px solid rgba(42,26,78,0.10)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          marginBottom: 24, fontSize: 88, lineHeight: 1,
+          marginBottom: 24,
         }}>
-          {drink.emoji}
+          <IngredientIcon name={drink.id} color="#2A1A4E" size={112} />
         </div>
 
         {/* Origin eyebrow */}

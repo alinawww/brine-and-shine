@@ -375,6 +375,132 @@ export function TorshiIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
   );
 }
 
+export function KombuchaIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M26 40 L26 78 Q26 86 34 88 L66 88 Q74 86 74 78 L74 40 Z" {...s(color)} />
+      <path d="M34 40 L34 28 Q34 24 38 24 L62 24 Q66 24 66 28 L66 40" {...s(color)} />
+      <path d="M30 24 Q34 16 38 20 Q42 12 46 18 Q50 12 54 18 Q58 12 62 20 Q66 16 70 24" {...s(color)} />
+      <path d="M32 26 Q50 30 68 26" {...st(color)} />
+      <path d="M28 52 Q50 56 72 52" {...st(color)} />
+      <ellipse cx="50" cy="60" rx="16" ry="6" {...s(color)} />
+      <ellipse cx="50" cy="60" rx="10" ry="3.4" {...st(color)} />
+      <circle cx="40" cy="46" r="1.6" fill={color} />
+      <circle cx="58" cy="44" r="1.4" fill={color} />
+      <circle cx="48" cy="40" r="1.2" fill={color} />
+    </IconWrapper>
+  );
+}
+
+export function WaterKefirIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M30 22 L34 84 Q34 88 38 88 L62 88 Q66 88 66 84 L70 22 Z" {...s(color)} />
+      <path d="M30 22 L70 22" {...s(color)} />
+      <path d="M33 34 Q50 38 67 34" {...st(color)} />
+      <circle cx="44" cy="52" r="4" {...s(color)} />
+      <circle cx="50" cy="48" r="3.2" {...s(color)} />
+      <circle cx="48" cy="58" r="3.6" {...s(color)} />
+      <circle cx="58" cy="64" r="3.6" {...s(color)} />
+      <circle cx="63" cy="60" r="2.8" {...s(color)} />
+      <circle cx="60" cy="70" r="3" {...s(color)} />
+      <circle cx="40" cy="30" r="1.4" fill={color} />
+      <circle cx="58" cy="28" r="1.2" fill={color} />
+      <circle cx="50" cy="24" r="1" fill={color} />
+    </IconWrapper>
+  );
+}
+
+export function TepacheIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M50 30 L44 8 M50 30 L50 6 M50 30 L56 8" {...s(color)} />
+      <path d="M50 30 L36 14 M50 30 L64 14" {...s(color)} />
+      <path d="M30 40 Q28 66 38 82 Q44 90 50 90 Q56 90 62 82 Q72 66 70 40 Q60 30 50 30 Q40 30 30 40 Z" {...s(color)} />
+      <path d="M32 46 Q50 54 68 46 M30 58 Q50 66 70 58 M34 70 Q50 76 66 70" {...st(color)} />
+      <path d="M40 34 Q38 60 42 86 M50 32 Q50 60 50 90 M60 34 Q62 60 58 86" {...st(color)} />
+    </IconWrapper>
+  );
+}
+
+export function KvassIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M20 60 Q18 34 50 20 Q82 34 80 60 Q80 84 66 86 L34 86 Q20 84 20 60 Z" {...s(color)} />
+      <path d="M28 58 Q26 38 50 28 Q74 38 72 58 Q72 76 62 78 L38 78 Q28 76 28 58 Z" {...st(color)} />
+      <circle cx="40" cy="48" r="1.8" fill={color} />
+      <circle cx="52" cy="42" r="1.6" fill={color} />
+      <circle cx="60" cy="52" r="2" fill={color} />
+      <circle cx="44" cy="62" r="1.6" fill={color} />
+      <circle cx="58" cy="66" r="1.8" fill={color} />
+      <path d="M34 30 L36 34 M46 22 L48 26 M56 24 L58 28 M64 32 L66 36" {...st(color)} />
+    </IconWrapper>
+  );
+}
+
+export function JunTeaIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M26 42 L30 76 Q31 84 40 84 L60 84 Q69 84 70 76 L74 42 Z" {...s(color)} />
+      <path d="M24 42 L76 42" {...s(color)} />
+      <path d="M74 48 Q90 50 88 62 Q86 74 72 72" {...s(color)} />
+      <path d="M29 50 Q50 54 71 50" {...st(color)} />
+      <path d="M50 10 Q46 16 50 22 Q54 16 50 10 Z" {...s(color)} />
+      <path d="M50 22 L50 30" {...s(color)} />
+      <path d="M50 30 Q46 34 50 38 Q54 34 50 30 Z" {...st(color)} />
+      <path d="M32 26 Q28 18 36 14 Q42 20 38 28 Q34 30 32 26 Z" {...s(color)} />
+      <path d="M35 17 Q37 22 36 27" {...st(color)} />
+    </IconWrapper>
+  );
+}
+
+export function GingerBeerIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M40 50 Q30 46 30 34 Q30 24 40 22 Q42 14 52 16 Q56 22 52 30 Q62 26 70 34 Q76 40 70 48 Q76 54 70 62 Q62 68 54 62" {...s(color)} />
+      <path d="M40 50 Q36 58 42 66 Q48 72 56 66 Q60 60 54 62" {...s(color)} />
+      <path d="M40 30 Q42 36 38 42 M52 22 Q54 28 50 34 M62 38 Q66 44 62 50" {...st(color)} />
+      <circle cx="22" cy="18" r="1.6" fill={color} />
+      <circle cx="30" cy="12" r="1.3" fill={color} />
+      <circle cx="80" cy="26" r="1.6" fill={color} />
+      <circle cx="86" cy="36" r="1.3" fill={color} />
+    </IconWrapper>
+  );
+}
+
+export function BeetKvassIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M24 40 L24 80 Q24 88 32 88 L68 88 Q76 88 76 80 L76 40 Z" {...s(color)} />
+      <path d="M24 40 L76 40" {...s(color)} />
+      <path d="M30 30 Q30 24 36 24 L64 24 Q70 24 70 30 L70 40 L30 40 Z" {...s(color)} />
+      <path d="M42 24 Q38 14 32 12 Q34 22 40 26" {...s(color)} />
+      <path d="M50 24 Q50 10 56 8 Q58 20 52 26" {...s(color)} />
+      <path d="M58 24 Q66 16 72 18 Q68 26 60 28" {...s(color)} />
+      <path d="M34 50 Q34 38 50 38 Q66 38 66 50 Q66 68 50 76 Q34 68 34 50 Z" {...s(color)} />
+      <path d="M26 56 Q50 60 74 56" {...st(color)} />
+      <circle cx="30" cy="46" r="1.4" fill={color} />
+      <circle cx="70" cy="48" r="1.4" fill={color} />
+    </IconWrapper>
+  );
+}
+
+export function MilkKefirIcon({ color = '#2A1A4E', size = 96 }: IconProps) {
+  return (
+    <IconWrapper size={size}>
+      <path d="M28 30 Q26 30 26 34 L26 76 Q26 86 36 86 L58 86 Q68 86 68 76 L68 34 Q68 30 66 30 Z" {...s(color)} />
+      <path d="M66 34 Q76 30 78 22 Q80 30 70 38" {...s(color)} />
+      <path d="M28 42 Q16 44 16 56 Q16 68 28 68" {...s(color)} />
+      <path d="M28 46 Q47 50 66 46" {...st(color)} />
+      <circle cx="40" cy="58" r="3.4" {...s(color)} />
+      <circle cx="46" cy="53" r="2.6" {...s(color)} />
+      <circle cx="50" cy="64" r="3" {...s(color)} />
+      <circle cx="58" cy="60" r="2.8" {...s(color)} />
+      <path d="M76 40 Q73 46 76 50 Q79 46 76 40 Z" {...st(color)} />
+    </IconWrapper>
+  );
+}
+
 const ICON_MAP: Record<string, FC<IconProps>> = {
   // Custom ingredients
   asparagus:     AsparagusIcon,
@@ -403,6 +529,15 @@ const ICON_MAP: Record<string, FC<IconProps>> = {
   // camelCase aliases kept for backward compatibility
   ogorki:        OgorkiIcon,
   romanianCauli: RomanianCauliflowerIcon,
+  // Fermented drinks (DRINKS ids)
+  kombucha:    KombuchaIcon,
+  waterKefir:  WaterKefirIcon,
+  tepache:     TepacheIcon,
+  kvass:       KvassIcon,
+  junTea:      JunTeaIcon,
+  gingerBeer:  GingerBeerIcon,
+  beetKvass:   BeetKvassIcon,
+  milkKefir:   MilkKefirIcon,
 };
 
 /** A hand-drawn vegetable/ferment icon, looked up by ingredient name. @category Decorative */
