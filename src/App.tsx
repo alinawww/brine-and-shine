@@ -8,6 +8,7 @@ import Guide from './pages/Guide';
 import Builder from './pages/Builder';
 import MyJars from './pages/MyJars';
 import JarDetail from './pages/JarDetail';
+import DrinkDetail from './pages/DrinkDetail';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
       <Routes>
         <Route path="/"                 element={<Home />} />
         <Route path="/ingredient/:slug" element={<Guide />} />
+        <Route path="/drink/:slug"      element={<DrinkDetail />} />
         <Route path="/build"            element={<Builder />} />
         <Route path="/build/:slug"      element={<Builder />} />
         <Route path="/jars"             element={<MyJars />} />

@@ -7,6 +7,7 @@ import { IngredientIcon } from '../components/IngredientIcons';
 import { useWindowWidth } from '../hooks/useWindowWidth';
 import { useJars } from '../hooks/useJars';
 import { INGREDIENTS, READY_MADE, type GridItem } from '../data/ingredients';
+import { DRINKS, type Drink } from '../data/drinks';
 
 // ── Helpers ─────────────────────────────────────────────────
 
@@ -56,7 +57,7 @@ function BubbleField({ variant }: { variant: 'dark' | 'light' | 'lime' }) {
 function GridCard({
   item, index, isSelected, onNavigate, isMobile,
 }: {
-  item: GridItem;
+  item: GridItem | Drink;
   index: number;
   isSelected: boolean;
   onNavigate: (id: string) => void;
@@ -66,6 +67,7 @@ function GridCard({
 
   const isReadyMade = item.cardType === 'readymade';
   const isSalt      = item.cardType === 'custom' && item.brineDefault === 'salt';
+  const isDrink      = item.cardType === 'drink';
 
   const bubbleVariant = isReadyMade ? 'lime' : isSalt ? 'dark' : 'light';
   const baseRotate = ((index * 73) % 5) - 2.5;
@@ -114,16 +116,17 @@ function GridCard({
         animation:    isSelected ? 'bs-wiggle 0.7s ease-in-out' : 'none',
       }}
     >
-      {/* Classic badge */}
-      {isReadyMade && (
+      {/* Classic / Drink badge */}
+      {(isReadyMade || isDrink) && (
         <div style={{
           position: 'absolute', top: 12, right: 12,
-          background: 'rgba(42,26,78,0.12)', color: '#2A1A4E',
+          background: isDrink ? '#F4845A' : 'rgba(42,26,78,0.12)',
+          color: isDrink ? '#FDF4E3' : '#2A1A4E',
           fontFamily: 'var(--font-body)', fontSize: 9, fontWeight: 700,
           textTransform: 'uppercase', letterSpacing: '0.10em',
           padding: '3px 8px', borderRadius: 999,
         }}>
-          Classic
+          {isDrink ? 'Drink' : 'Classic'}
         </div>
       )}
 
@@ -142,11 +145,15 @@ function GridCard({
           transform:  hover ? 'rotate(-8deg) scale(1.06)' : 'none',
           transition: 'transform 400ms cubic-bezier(0.34,1.56,0.64,1)',
         }}>
-          <IngredientIcon
-            name={item.id}
-            color={!isReadyMade && isSalt ? '#FDF4E3' : '#2A1A4E'}
-            size={96}
-          />
+          {isDrink ? (
+            <span style={{ fontSize: 64, lineHeight: 1, display: 'block' }}>{item.emoji}</span>
+          ) : (
+            <IngredientIcon
+              name={item.id}
+              color={!isReadyMade && isSalt ? '#FDF4E3' : '#2A1A4E'}
+              size={96}
+            />
+          )}
         </div>
       </div>
 
@@ -198,7 +205,7 @@ function GridCard({
         textTransform: 'uppercase', letterSpacing: '0.12em',
         color: ctaColor, transition: 'color 200ms ease',
       }}>
-        <span>{isReadyMade ? 'View Recipe →' : 'View guide →'}</span>
+        <span>{isReadyMade ? 'View Recipe →' : isDrink ? 'Brew guide →' : 'View guide →'}</span>
         <svg width="22" height="14" viewBox="0 0 22 14" style={{ overflow: 'visible' }} aria-hidden="true">
           <g filter="url(#wobble)" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none">
             <path d="M 1 7 L 20 7" />
@@ -448,6 +455,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [selected,    setSelected]    = useState<string | null>(null);
   const [sort,        setSort]        = useState<SortKey>('az');
+  const [drinkSort,   setDrinkSort]   = useState<SortKey>('az');
   const [brineFilter, setBrineFilter] = useState<'salt' | 'vinegar' | 'readymade' | null>(null);
   const isMobile = useWindowWidth() < 768;
   const { jars } = useJars();
@@ -466,6 +474,13 @@ export default function Home() {
     const tA = parseTime(a.tags[1]);
     const tB = parseTime(b.tags[1]);
     return sort === 'quickest' ? tA - tB : tB - tA;
+  });
+
+  const sortedDrinks = [...DRINKS].sort((a, b) => {
+    if (drinkSort === 'az') return a.name.localeCompare(b.name);
+    const tA = parseTime(a.tags[1]);
+    const tB = parseTime(b.tags[1]);
+    return drinkSort === 'quickest' ? tA - tB : tB - tA;
   });
 
   const onSurprise = () => {
@@ -666,6 +681,57 @@ export default function Home() {
               index={i}
               isSelected={selected === item.id}
               onNavigate={id => navigate(`/ingredient/${id}`)}
+              isMobile={isMobile}
+            />
+          ))}
+        </section>
+
+        {/* ── Drinks section header ── */}
+        <div style={{
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          alignItems: isMobile ? 'flex-start' : 'center',
+          gap: isMobile ? 8 : 20,
+          paddingTop: 56, marginBottom: 20,
+        }}>
+          <div>
+            <p style={{
+              fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
+              textTransform: 'uppercase', letterSpacing: '0.18em',
+              color: '#7A5A9E', margin: '0 0 4px',
+              display: 'flex', alignItems: 'center', gap: 6,
+            }}>
+              <span style={{
+                width: 7, height: 7, borderRadius: '50%',
+                background: '#F4845A', boxShadow: '0 0 0 2px rgba(244,132,90,0.3)',
+                display: 'inline-block', flexShrink: 0,
+              }} />
+              also fermenting · drinks
+            </p>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 42, color: '#2A1A4E', margin: 0, lineHeight: 1 }}>All Drinks</h2>
+          </div>
+          {!isMobile && (
+            <svg width="260" height="20" viewBox="0 0 260 20" fill="none" aria-hidden="true" style={{ flex: 1, maxWidth: 260 }}>
+              <path d="M0 10 Q32 2 65 10 Q98 18 130 10 Q162 2 195 10 Q228 18 260 10" stroke="#C4A8E8" strokeWidth="2" />
+            </svg>
+          )}
+        </div>
+
+        {/* ── Drinks sort toggle ── */}
+        <SortToggle sort={drinkSort} setSort={setDrinkSort} />
+
+        {/* ── Drinks grid ── */}
+        <section
+          className="bs-grid"
+          style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: isMobile ? 14 : 22 }}
+        >
+          {sortedDrinks.map((drink, i) => (
+            <GridCard
+              key={drink.id}
+              item={drink}
+              index={i}
+              isSelected={selected === drink.id}
+              onNavigate={id => navigate(`/drink/${id}`)}
               isMobile={isMobile}
             />
           ))}
