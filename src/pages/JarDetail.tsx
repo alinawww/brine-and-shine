@@ -20,6 +20,7 @@ export default function JarDetail() {
   const { id } = useParams<{ id: string }>();
   const { jars, deleteJar } = useJars();
   const navigate = useNavigate();
+  const isMobile = useWindowWidth() < 768;
 
   const jar = jars.find(j => j.id === id);
 
@@ -35,7 +36,6 @@ export default function JarDetail() {
     );
   }
 
-  const isMobile = useWindowWidth() < 768;
   const ingredient = ingredientsBySlug[jar.ingredient];
   const ingredientData = INGREDIENTS.find(i => i.id === jar.ingredient);
   const readyMadeIngredient = READY_MADE.find(i => i.id === jar.ingredient);
