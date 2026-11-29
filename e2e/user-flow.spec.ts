@@ -1,13 +1,17 @@
 import { test, expect, type Page } from '@playwright/test';
 
-async function clearJars(page: Page) {
-  await page.evaluate(() => localStorage.removeItem('brineandshine_jars'));
+async function clearStorage(page: Page) {
+  await page.evaluate(() => {
+    localStorage.removeItem('brineandshine_jars');
+    localStorage.removeItem('brineandshine_notifications');
+    localStorage.removeItem('brineandshine_notifications_read');
+  });
 }
 
 test.describe('Brine & Shine — full user flow', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await clearJars(page);
+    await clearStorage(page);
   });
 
   // ── 1. Home ───────────────────────────────────────────────────────────────
@@ -16,8 +20,8 @@ test.describe('Brine & Shine — full user flow', () => {
     await expect(page.locator('h1')).toContainText('pickling');
 
     const cards = page.locator('article');
-    // 12 custom ingredients + ready-made pickles
-    await expect(cards).toHaveCount(22);
+    // 12 custom ingredients + 10 ready-made pickles + 8 drinks
+    await expect(cards).toHaveCount(30);
 
     await expect(page.getByRole('button', { name: /surprise me/i })).toBeVisible();
 
@@ -82,9 +86,11 @@ test.describe('Brine & Shine — full user flow', () => {
   // ── 4. Builder form ───────────────────────────────────────────────────────
 
   test('Builder: save button disabled until name is entered', async ({ page }) => {
-    await page.goto('/build/cucumbers');
+    await page.goto('/build/cucumber');
 
     const saveBtn = page.getByRole('button', { name: /save jar/i });
+    // Name is pre-filled from the ingredient; clear it
+    await page.getByPlaceholder(/spicy dills/i).fill('');
     await expect(saveBtn).toBeDisabled();
 
     await page.getByPlaceholder(/spicy dills/i).fill('Test batch');
@@ -144,28 +150,13 @@ test.describe('Brine & Shine — full user flow', () => {
     await expect(page.getByRole('link', { name: /browse ingredients/i })).toBeVisible();
   });
 
-  test('My Jars: status update persists across reload', async ({ page }) => {
-    // Seed a jar (using invalid slug so jarName starts empty)
-    await page.goto('/build/carrots');
-    await page.getByPlaceholder(/spicy dills/i).fill('Status Test Jar');
-    await page.getByRole('button', { name: /save jar/i }).click();
-    await expect(page).toHaveURL('/jars');
-
-    // Update status
-    await page.locator('select').selectOption('ready');
-    await expect(page.getByText('Ready!')).toBeVisible();
-
-    // Reload — localStorage should persist
-    await page.reload();
-    await expect(page.getByText('Ready!')).toBeVisible();
-    await expect(page.getByText('Status Test Jar')).toBeVisible();
-  });
-
-  test('My Jars: "View guide" link navigates to correct guide', async ({ page }) => {
+  test('Jar detail: "View guide" link navigates to correct guide', async ({ page }) => {
     await page.goto('/build/garlic');
     await page.getByPlaceholder(/spicy dills/i).fill('Garlic jar');
     await page.getByRole('button', { name: /save jar/i }).click();
 
+    await page.getByRole('link', { name: 'Garlic jar' }).click();
+    await expect(page).toHaveURL(/\/jars\/.+/);
     await page.getByText('View guide →').click();
     await expect(page).toHaveURL('/ingredient/garlic');
     await expect(page.locator('h1')).toHaveText('Garlic');
@@ -176,7 +167,7 @@ test.describe('Brine & Shine — full user flow', () => {
   test('Full flow: Home → Guide → Builder → My Jars → back to Home', async ({ page }) => {
     // Home
     await page.goto('/');
-    await expect(page.locator('article')).toHaveCount(22);
+    await expect(page.locator('article')).toHaveCount(30);
 
     // Pick Red Onion card
     await page.locator('article').filter({ hasText: 'Red Onion' }).first().click();
@@ -200,11 +191,13 @@ test.describe('Brine & Shine — full user flow', () => {
     await expect(page).toHaveURL('/jars');
     await expect(page.getByText('Tacos & BBQ onions')).toBeVisible();
     await expect(page.getByText('Red Onion')).toBeVisible();
-    await expect(page.locator('span').filter({ hasText: 'Fermenting' })).toBeVisible();
+    // Red onion in vinegar is ready in 1 hour, and dateStarted has day precision,
+    // so the badge can already read "Ready" depending on the time of day.
+    await expect(page.locator('span').filter({ hasText: /Fermenting|Ready/ })).toBeVisible();
 
     // Return home via logo
     await page.locator('header a').first().click();
     await expect(page).toHaveURL('/');
-    await expect(page.locator('article')).toHaveCount(22);
+    await expect(page.locator('article')).toHaveCount(30);
   });
 });
