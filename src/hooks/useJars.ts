@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { normalizeStartedAt } from '../domain/startDate';
 
 /** What the user chose. Ready-ness is never stored; see Phase in domain/fermentation. */
 export type JarStatus = 'draft' | 'fermenting' | 'eaten';
@@ -11,6 +12,7 @@ export interface Jar {
   additionalIngredients: string[];
   brineType: 'salt' | 'vinegar';
   spices: string[];
+  /** ISO timestamp (older jars stored "YYYY-MM-DD"; normalized on load). */
   dateStarted: string;
   status: JarStatus;
   grams: number;
@@ -28,6 +30,7 @@ function loadJars(): Jar[] {
       ...j,
       // 'ready' used to be a stored status; it is now worked out from the dates.
       status: j.status === 'ready' ? 'fermenting' : j.status,
+      dateStarted: normalizeStartedAt(j.dateStarted ?? new Date().toISOString()),
     } as Jar));
   } catch {
     return [];

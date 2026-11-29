@@ -8,6 +8,7 @@ import { useWindowWidth } from '../hooks/useWindowWidth';
 import { FermentationProgress } from '../components/FermentationProgress';
 import { MEAL_PAIRINGS, DEFAULT_PAIRINGS } from '../data/mealPairings';
 import { getJarState } from '../domain/fermentation';
+import { formatStartDate } from '../domain/startDate';
 
 export default function JarDetail() {
   const { id } = useParams<{ id: string }>();
@@ -200,7 +201,7 @@ export default function JarDetail() {
       {/* Stats row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 32 }}>
         {[
-          { label: 'Started', value: jar.dateStarted },
+          { label: 'Started', value: formatStartDate(jar.dateStarted) },
           { label: 'Days in', value: `${days} day${days !== 1 ? 's' : ''}` },
           { label: 'Batch size', value: `${jar.grams}g` },
         ].map(stat => (

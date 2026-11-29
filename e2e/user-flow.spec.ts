@@ -191,9 +191,8 @@ test.describe('Brine & Shine — full user flow', () => {
     await expect(page).toHaveURL('/jars');
     await expect(page.getByText('Tacos & BBQ onions')).toBeVisible();
     await expect(page.getByText('Red Onion')).toBeVisible();
-    // Red onion in vinegar is ready in 1 hour, and dateStarted has day precision,
-    // so the badge can already read "Ready" depending on the time of day.
-    await expect(page.locator('span').filter({ hasText: /Fermenting|Ready/ })).toBeVisible();
+    // Red onion in vinegar takes 1 hour; the clock starts at save time
+    await expect(page.locator('span').filter({ hasText: 'Fermenting' })).toBeVisible();
 
     // Return home via logo
     await page.locator('header a').first().click();

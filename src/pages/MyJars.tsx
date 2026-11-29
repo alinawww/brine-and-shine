@@ -3,6 +3,7 @@ import { useJars } from '../hooks/useJars';
 import { ingredientsBySlug } from '../data/ingredients';
 import StatusBadge from '../components/StatusBadge';
 import { getJarState, type Phase } from '../domain/fermentation';
+import { formatStartDate } from '../domain/startDate';
 
 const PHASE_ORDER: Phase[] = ['ready', 'fermenting', 'draft', 'eaten'];
 
@@ -122,7 +123,7 @@ export default function MyJars() {
                     {ingredient?.name ?? jar.ingredient} ·{' '}
                     {jar.brineType === 'vinegar' ? 'Vinegar brine' : 'Salt ferment'}
                   </p>
-                  <p className="text-xs text-muted/70 mt-0.5">Started {jar.dateStarted}</p>
+                  <p className="text-xs text-muted/70 mt-0.5">Started {formatStartDate(jar.dateStarted)}</p>
                   {jar.spices.length > 0 && (
                     <p className="text-xs text-muted mt-1">
                       {jar.spices.length} spice{jar.spices.length !== 1 ? 's' : ''}
