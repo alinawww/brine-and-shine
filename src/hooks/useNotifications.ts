@@ -1,19 +1,14 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useJars } from './useJars'
-import { MILESTONES } from '../data/milestones'
+import type { Milestone } from '../data/milestones'
+import { getJarState } from '../domain/fermentation'
 
 export interface Notification {
   id: string
   jarId: string
   jarName: string
   ingredientId: string
-  milestone: {
-    day: number
-    type: 'fact' | 'action' | 'ready'
-    title: string
-    desc: string
-    action?: string
-  }
+  milestone: Milestone
   triggeredAt: string
   readAt?: string
 }
@@ -52,31 +47,23 @@ export function useNotifications() {
     const existingIds = new Set(existing.map(n => n.id))
     const newNotifications: Notification[] = []
 
-    jars
-      .filter(jar => jar.status === 'fermenting' || jar.status === 'ready')
-      .forEach(jar => {
-        const milestones = MILESTONES[jar.ingredient] ?? []
-        const startDate = new Date(jar.dateStarted)
-        const msPerDay = 1000 * 60 * 60 * 24
+    jars.forEach(jar => {
+      const state = getJarState(jar, now)
+      if (state.phase !== 'fermenting' && state.phase !== 'ready') return
 
-        milestones.forEach(milestone => {
-          const notifId = `${jar.id}-day${milestone.day}-${milestone.type}`
-          if (existingIds.has(notifId)) return
-
-          const daysElapsed = (now.getTime() - startDate.getTime()) / msPerDay
-
-          if (daysElapsed >= milestone.day) {
-            newNotifications.push({
-              id: notifId,
-              jarId: jar.id,
-              jarName: jar.name,
-              ingredientId: jar.ingredient,
-              milestone,
-              triggeredAt: now.toISOString(),
-            })
-          }
+      state.milestones.forEach(({ reached, reachedDate, ...milestone }) => {
+        const notifId = `${jar.id}-day${milestone.day}-${milestone.type}`
+        if (!reached || existingIds.has(notifId)) return
+        newNotifications.push({
+          id: notifId,
+          jarId: jar.id,
+          jarName: jar.name,
+          ingredientId: jar.ingredient,
+          milestone,
+          triggeredAt: reachedDate.toISOString(),
         })
       })
+    })
 
     if (newNotifications.length > 0) {
       const updated = [...existing, ...newNotifications]

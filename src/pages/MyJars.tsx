@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { useJars, type Jar } from '../hooks/useJars';
+import { useJars } from '../hooks/useJars';
 import { ingredientsBySlug } from '../data/ingredients';
 import StatusBadge from '../components/StatusBadge';
+import { getJarState, type Phase } from '../domain/fermentation';
 
-const STATUS_ORDER: Jar['status'][] = ['ready', 'fermenting', 'draft', 'eaten'];
+const PHASE_ORDER: Phase[] = ['ready', 'fermenting', 'draft', 'eaten'];
 
 export default function MyJars() {
   const { jars, deleteJar } = useJars();
@@ -31,9 +32,10 @@ export default function MyJars() {
     );
   }
 
-  const sorted = [...jars].sort(
-    (a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status),
-  );
+  const now = new Date();
+  const sorted = jars
+    .map(jar => ({ jar, phase: getJarState(jar, now).phase }))
+    .sort((a, b) => PHASE_ORDER.indexOf(a.phase) - PHASE_ORDER.indexOf(b.phase));
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-10">
@@ -66,7 +68,7 @@ export default function MyJars() {
       </div>
 
       <ul className="space-y-3">
-        {sorted.map(jar => {
+        {sorted.map(({ jar, phase }) => {
           const ingredient = ingredientsBySlug[jar.ingredient];
           const isDraft = jar.status === 'draft';
           return (
@@ -129,7 +131,7 @@ export default function MyJars() {
                 </div>
 
                 <div className="shrink-0" style={{ paddingTop: isDraft ? 20 : 0 }}>
-                  <StatusBadge status={jar.status} />
+                  <StatusBadge phase={phase} />
                 </div>
               </div>
 

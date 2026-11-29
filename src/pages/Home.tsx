@@ -8,15 +8,11 @@ import { useWindowWidth } from '../hooks/useWindowWidth';
 import { useJars } from '../hooks/useJars';
 import { INGREDIENTS, READY_MADE, type GridItem } from '../data/ingredients';
 import { DRINKS, type Drink } from '../data/drinks';
+import { getFermentDays, getJarState } from '../domain/fermentation';
 
 // ── Helpers ─────────────────────────────────────────────────
 
-function parseTime(tag: string): number {
-  const first = parseInt(tag.match(/\d+/)?.[0] ?? '0', 10);
-  if (/hour/i.test(tag)) return first / 24;
-  if (/week/i.test(tag)) return first * 7;
-  return first;
-}
+const readyAfter = (id: string) => getFermentDays(id).max;
 
 // ── Bubble field ─────────────────────────────────────────────
 
@@ -455,7 +451,8 @@ export default function Home() {
   const [brineFilter, setBrineFilter] = useState<'salt' | 'vinegar' | 'readymade' | null>(null);
   const isMobile = useWindowWidth() < 768;
   const { jars } = useJars();
-  const activeJars = jars.filter(j => j.status === 'fermenting' || j.status === 'draft').length;
+  const now = new Date();
+  const activeJars = jars.filter(j => getJarState(j, now).phase !== 'eaten').length;
 
   const filteredItems = brineFilter
     ? ALL_ITEMS.filter(item =>
@@ -467,15 +464,15 @@ export default function Home() {
 
   const sortedItems = [...filteredItems].sort((a, b) => {
     if (sort === 'az') return a.name.localeCompare(b.name);
-    const tA = parseTime(a.tags[1]);
-    const tB = parseTime(b.tags[1]);
+    const tA = readyAfter(a.id);
+    const tB = readyAfter(b.id);
     return sort === 'quickest' ? tA - tB : tB - tA;
   });
 
   const sortedDrinks = [...DRINKS].sort((a, b) => {
     if (drinkSort === 'az') return a.name.localeCompare(b.name);
-    const tA = parseTime(a.tags[1]);
-    const tB = parseTime(b.tags[1]);
+    const tA = readyAfter(a.id);
+    const tB = readyAfter(b.id);
     return drinkSort === 'quickest' ? tA - tB : tB - tA;
   });
 
@@ -507,7 +504,7 @@ export default function Home() {
           <div>
             <h1 style={{
               fontFamily: 'var(--font-display)',
-              fontSize: isMobile ? 'clamp(48px, 12vw, 132px)' : 'clamp(64px, 9vw, 132px)',
+              fontSize: isMobile ? 'clamp(48px, 12vw, 132px)' : 'clamp(56px, 7vw, 112px)',
               lineHeight: 0.95, letterSpacing: '0.005em',
               color: '#2A1A4E', margin: '0 0 24px',
             }}>

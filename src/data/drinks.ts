@@ -1,3 +1,5 @@
+import { formatFermentDays, hours, type FermentDays } from '../domain/fermentDays'
+
 export interface Drink {
   id: string
   name: string
@@ -16,18 +18,21 @@ export interface Drink {
   fermentReason: string
   suggestedFlavoring: string[]
   timeline: string
+  days: FermentDays
   proTip: string
   healthBenefits: string[]
 }
 
-export const DRINKS: Drink[] = [
+type RawDrink = Omit<Drink, 'tags'> & { tag: string }
+
+const RAW_DRINKS: RawDrink[] = [
   {
     id: 'kombucha',
     name: 'Kombucha',
     origin: 'China / Russia',
     emoji: '🍵',
     desc: 'Fermented sweet tea with a living SCOBY. Tangy, effervescent, and endlessly customizable with second-fermentation flavors.',
-    tags: ['SCOBY', '7–14 days'],
+    tag: 'SCOBY',
     cardType: 'drink',
     fermentationMethod: {
       name: 'SCOBY Fermentation',
@@ -39,6 +44,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'The SCOBY (Symbiotic Culture of Bacteria and Yeast) consumes sugar and tea, producing organic acids, B vitamins, and natural carbonation over 7–14 days.',
     suggestedFlavoring: ['ginger', 'lemon', 'raspberry', 'mango', 'turmeric', 'blueberry'],
     timeline: 'First ferment: 7–14 days at room temperature. Second ferment for fizz: 2–3 more days sealed in bottles.',
+    days: { min: 7, max: 14 },
     proTip: 'Save 10% of each batch as starter for your next brew. Taste daily — the longer it ferments, the more tart and less sweet it becomes.',
     healthBenefits: [
       'Rich in beneficial bacteria and organic acids',
@@ -54,7 +60,7 @@ export const DRINKS: Drink[] = [
     origin: 'Mexico / Caucasus',
     emoji: '💧',
     desc: 'Crystal-clear kefir grains transform sugar water into a light, naturally fizzy probiotic drink. Dairy-free and endlessly refreshing.',
-    tags: ['kefir grains', '2–3 days'],
+    tag: 'kefir grains',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Grain Fermentation',
@@ -66,6 +72,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'Water kefir grains host 10–15 species of bacteria and yeast that metabolize sugar into lactic acid and CO₂, creating a probiotic-rich, lightly sparkling drink.',
     suggestedFlavoring: ['lemon', 'ginger', 'coconut water', 'grape juice', 'cherry', 'hibiscus'],
     timeline: 'Primary ferment: 2–3 days. Second ferment with juice bottled: 1–2 more days.',
+    days: { min: 2, max: 3 },
     proTip: 'Water kefir grains multiply over time — share extras with friends or blend into smoothies for a probiotic boost.',
     healthBenefits: [
       'Contains up to 30 different strains of beneficial bacteria',
@@ -81,7 +88,7 @@ export const DRINKS: Drink[] = [
     origin: 'Mexico',
     emoji: '🍍',
     desc: 'A Mexican pineapple ferment made from fruit rinds and piloncillo. Tropical, lightly spiced, and naturally bubbly in just 2–3 days.',
-    tags: ['wild ferment', '2–3 days'],
+    tag: 'wild ferment',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Wild Fermentation',
@@ -93,6 +100,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'Wild yeasts naturally present on pineapple skin kick off fermentation when combined with sugar and water, producing a lightly alcoholic and probiotic-rich tropical drink.',
     suggestedFlavoring: ['cinnamon stick', 'cloves', 'tamarind', 'dried chili', 'lime', 'fresh ginger'],
     timeline: 'Ready in 2–3 days at room temperature. Strain, bottle, and refrigerate to stop fermentation.',
+    days: { min: 2, max: 3 },
     proTip: "Don't throw away your pineapple core — that's where the most wild yeast lives. The riper the pineapple, the faster and more complex the fermentation.",
     healthBenefits: [
       'Rich in bromelain from pineapple, which aids protein digestion',
@@ -108,7 +116,7 @@ export const DRINKS: Drink[] = [
     origin: 'Russia / Eastern Europe',
     emoji: '🍞',
     desc: 'A centuries-old Russian fermented drink made from dark rye bread. Earthy, malty, slightly sour — like a non-alcoholic beer with real depth.',
-    tags: ['wild ferment', '1–3 days'],
+    tag: 'wild ferment',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Bread Fermentation',
@@ -120,6 +128,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'Toasted rye bread contains wild yeasts and starches that, combined with warm water and sugar, ferment rapidly into a malt-flavored, lightly carbonated drink with under 1% alcohol.',
     suggestedFlavoring: ['fresh mint', 'lemon', 'raisins', 'blackcurrant', 'caraway', 'horseradish'],
     timeline: 'Ready in 1–3 days. Strain, bottle, and refrigerate — it develops more fizz as it chills.',
+    days: { min: 1, max: 3 },
     proTip: "The deeper you toast the bread, the darker and more complex your kvass. Don't be afraid of nearly-burned edges — they add color and depth without bitterness.",
     healthBenefits: [
       'Good source of B vitamins from rye bread',
@@ -135,7 +144,7 @@ export const DRINKS: Drink[] = [
     origin: 'Tibet / Himalayas',
     emoji: '🍯',
     desc: 'Often called the "champagne of kombucha." Jun is brewed with green tea and raw honey — lighter, more delicate, and subtly floral than its black-tea cousin.',
-    tags: ['jun SCOBY', '7–10 days'],
+    tag: 'jun SCOBY',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Jun SCOBY Fermentation',
@@ -147,6 +156,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'The Jun SCOBY is specifically adapted to ferment honey rather than cane sugar, producing a more complex organic acid profile with subtle floral notes from both green tea and raw honey.',
     suggestedFlavoring: ['lavender', 'rose petals', 'elderflower', 'lemon verbena', 'jasmine', 'peach'],
     timeline: 'Ready in 7–10 days. Lighter-tasting than kombucha — taste from day 5. Second ferment optional for more fizz.',
+    days: { min: 7, max: 10 },
     proTip: 'Never heat your honey — not even to dissolve it. The beneficial enzymes and antimicrobial compounds that make Jun special are destroyed above 40°C.',
     healthBenefits: [
       'Contains enzymes and antioxidants from raw honey',
@@ -162,7 +172,7 @@ export const DRINKS: Drink[] = [
     origin: 'England',
     emoji: '🔥',
     desc: 'Fiery, spicy, and intensely refreshing. Brewed with a live ginger bug, the result is a naturally carbonated drink with real heat and serious depth.',
-    tags: ['ginger bug', '4–7 days'],
+    tag: 'ginger bug',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Ginger Bug Fermentation',
@@ -174,6 +184,7 @@ export const DRINKS: Drink[] = [
     fermentReason: "Fresh ginger hosts wild yeasts and beneficial bacteria on its skin. Fed with sugar and water daily, these cultures create a powerful ginger bug starter that naturally carbonates any sweetened liquid.",
     suggestedFlavoring: ['lemon', 'lime', 'turmeric', 'chili flakes', 'fresh mint', 'black pepper'],
     timeline: 'Ginger bug: 3–5 days to establish. Full ginger beer: 4–7 days total from start to finish.',
+    days: { min: 4, max: 7 },
     proTip: 'Burp your bottles every day after sealing — ginger bug creates serious pressure fast. Use plastic bottles at first so you can squeeze them to gauge carbonation level.',
     healthBenefits: [
       'Gingerol and shogaol from ginger reduce inflammation',
@@ -189,7 +200,7 @@ export const DRINKS: Drink[] = [
     origin: 'Ukraine / Russia',
     emoji: '❤️',
     desc: 'Deep crimson, earthy, and tangy. Just beets, salt, and water — fermented into a mineral-rich tonic that looks as dramatic as it tastes.',
-    tags: ['lacto-ferment', '3–5 days'],
+    tag: 'lacto-ferment',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Lacto-Fermentation',
@@ -201,6 +212,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'Salt draws moisture from beets and inhibits harmful bacteria, while wild lactobacillus cultures thrive and produce lactic acid, transforming the liquid into a deeply mineralizing, probiotic-rich tonic.',
     suggestedFlavoring: ['orange peel', 'caraway seeds', 'cloves', 'horseradish', 'ginger', 'bay leaf'],
     timeline: 'Ready in 3–5 days at room temperature. Strain and refrigerate. The beets can yield a second, lighter batch.',
+    days: { min: 3, max: 5 },
     proTip: 'Drink just 30–60ml (a small shot) per day — beet kvass is potent. Too much too fast can cause a detox reaction. Build up gradually over a week.',
     healthBenefits: [
       'Exceptionally high in nitrates that support cardiovascular health',
@@ -216,7 +228,7 @@ export const DRINKS: Drink[] = [
     origin: 'Caucasus Mountains',
     emoji: '🥛',
     desc: 'Tangy, creamy, pourable — but alive with up to 61 strains of bacteria and yeast. The most probiotic-dense fermented drink you can make at home.',
-    tags: ['kefir grains', '18–24 hours'],
+    tag: 'kefir grains',
     cardType: 'drink',
     fermentationMethod: {
       name: 'Grain Fermentation',
@@ -228,6 +240,7 @@ export const DRINKS: Drink[] = [
     fermentReason: 'Milk kefir grains are a complex polysaccharide matrix hosting dozens of bacterial and yeast species that digest lactose, casein, and whey proteins, transforming milk into a highly digestible probiotic drink.',
     suggestedFlavoring: ['vanilla', 'honey', 'strawberry', 'mango', 'cinnamon', 'cardamom'],
     timeline: 'Ready in 18–24 hours at room temperature. Second ferment for more tang and thickness: up to 48 hours.',
+    days: { min: hours(18), max: 1 },
     proTip: "Over-fermented kefir separates into curds and whey — don't throw it out. Shake to recombine, or strain for kefir cheese. The drained whey is liquid gold for your next batch.",
     healthBenefits: [
       'Contains up to 61 strains of bacteria and yeasts — highest of any fermented drink',
@@ -238,5 +251,10 @@ export const DRINKS: Drink[] = [
     ],
   },
 ];
+
+export const DRINKS: Drink[] = RAW_DRINKS.map(({ tag, ...d }) => ({
+  ...d,
+  tags: [tag, formatFermentDays(d.days)],
+}))
 
 export const drinksBySlug = Object.fromEntries(DRINKS.map(d => [d.id, d]));

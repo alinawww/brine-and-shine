@@ -3,10 +3,18 @@
 // Each entry includes: exact brine recipe, aromatics with ratios,
 // hot vs cold method, and pro tip
 
-export const BRINE_VARIANTS: Record<string, {
-  salt: { brine: string; method: string; aromatics: string; timeline: string; proTip: string }
-  vinegar: { brine: string; method: string; aromatics: string; timeline: string; proTip: string }
-}> = {
+import { hours, type FermentDays } from '../domain/fermentDays'
+
+export interface BrineVariant {
+  brine: string
+  method: string
+  aromatics: string
+  timeline: string
+  days: FermentDays
+  proTip: string
+}
+
+export const BRINE_VARIANTS: Record<string, { salt: BrineVariant; vinegar: BrineVariant }> = {
 
   cucumber: {
     salt: {
@@ -26,6 +34,7 @@ Stir until fully dissolved. Do not heat — cold brine keeps them crunchier.`,
 • 2–3 bay leaves
 • Optional: 1 small piece horseradish root (5cm) — keeps them very crunchy`,
       timeline: 'Ready in 3–7 days at room temperature (18–22°C). Move to fridge once sour to your taste — cold stops fermentation.',
+      days: { min: 3, max: 7 },
       proTip: 'A horseradish or grape leaf contains tannins that keep cucumbers crisp. Tuck one under the lid and notice the difference.',
     },
     vinegar: {
@@ -47,6 +56,7 @@ Heat until salt and sugar dissolve, then cool slightly before pouring.`,
 • 1 tsp dill seeds or a few sprigs of fresh dill
 • Optional: ½ tsp chili flakes for heat`,
       timeline: 'Ready in 24–48 hours in the fridge. Better after 3 days. Keeps for up to 2 months refrigerated.',
+      days: { min: 1, max: 2 },
       proTip: 'Pour the brine hot — it softens the cucumbers slightly and drives the aromatics deeper into the flesh. For crunchier results, let the brine cool to room temperature first.',
     },
   },
@@ -69,6 +79,7 @@ Stir until dissolved. No heating needed.`,
 • 1 small chili or ½ tsp chili flakes
 • Optional: 2cm fresh ginger, sliced`,
       timeline: 'Ready in 5–10 days at room temperature. Taste from day 5 — they become tangier and more complex over time.',
+      days: { min: 5, max: 10 },
       proTip: 'Coins ferment faster than sticks because of the greater surface area. Make half and half if you want to taste the difference.',
     },
     vinegar: {
@@ -89,6 +100,7 @@ Heat gently until dissolved.`,
 • ½ tsp chili flakes
 • Optional: 3cm fresh ginger, peeled and sliced`,
       timeline: 'Ready in 24 hours in the fridge. Best at 3–5 days. Keeps up to 2 months refrigerated.',
+      days: { min: 1, max: 1 },
       proTip: 'Apple cider vinegar adds a natural sweetness that complements carrots better than white vinegar. The honey deepens this — don\'t skip it.',
     },
   },
@@ -110,6 +122,7 @@ Higher salt concentration slows fermentation and preserves heat better.`,
 • 2–3 bay leaves
 • Optional: a few sprigs of fresh oregano`,
       timeline: 'Ready in 5–7 days at room temperature. The heat mellows noticeably — fermented jalapeños have personality without the aggression.',
+      days: { min: 5, max: 7 },
       proTip: 'Score the jalapeños rather than slicing — you get full brine penetration without them going mushy. A paring knife, three quick cuts, done.',
     },
     vinegar: {
@@ -129,6 +142,7 @@ Heat until dissolved, then cool slightly.`,
 • 1 tsp dried oregano
 • Optional: a few slices of white onion`,
       timeline: 'Ready in 2–4 days in the fridge. Keeps up to 3 months — they actually improve over the first month.',
+      days: { min: 2, max: 4 },
       proTip: 'Leave the seeds in for full heat. Remove them before packing for a milder result. The brine itself will be spicy either way — use it as a hot sauce.',
     },
   },
@@ -149,6 +163,7 @@ Stir until dissolved. Cold brine preserves the magenta colour better.`,
 • 2 bay leaves
 • Optional: 1 tsp coriander seeds`,
       timeline: 'Ready in 2–3 days at room temperature. The colour turns bright magenta within 24 hours.',
+      days: { min: 2, max: 3 },
       proTip: 'Slice as thinly and evenly as possible — a mandoline is ideal. Uniform thickness means every slice ferments at the same rate.',
     },
     vinegar: {
@@ -169,6 +184,7 @@ Heat until dissolved. Pour while still hot.`,
 • Optional: ½ tsp chili flakes
 • Optional: a few sprigs of fresh thyme`,
       timeline: 'Ready in 1 hour in the fridge. Better after 24 hours. Best at 3 days. Keeps 3–4 weeks refrigerated.',
+      days: { min: hours(1), max: hours(1) },
       proTip: 'Pour the brine while it\'s still hot — this is what triggers the brilliant magenta colour transformation. Don\'t let it cool first.',
     },
   },
@@ -191,6 +207,7 @@ Stir until dissolved.`,
 • 1 tsp caraway seeds
 • Optional: 1 small cinnamon stick`,
       timeline: 'Ready in 7–14 days at room temperature. The flavour deepens considerably after 10 days.',
+      days: { min: 7, max: 14 },
       proTip: 'Add a small piece of fresh horseradish to the jar — it cuts through the earthiness beautifully and adds a subtle heat.',
     },
     vinegar: {
@@ -212,6 +229,7 @@ Heat until dissolved. Pour warm.`,
 • 1 small cinnamon stick
 • Optional: zest of 1 orange`,
       timeline: 'Ready in 3–5 days in the fridge. Better at 1 week. Keeps up to 2 months refrigerated.',
+      days: { min: 3, max: 5 },
       proTip: 'Roasting the beets before pickling concentrates their natural sugars and gives a much richer, deeper result. The extra hour is worth it.',
     },
   },
@@ -234,6 +252,7 @@ Stir until dissolved. Cold brine keeps beans snappy.`,
 • 1 tsp mustard seeds
 • Optional: 1–2 small dried chilies`,
       timeline: 'Ready in 5–7 days at room temperature. These are the famous "dilly beans" — garlicky, snappy, and addictive.',
+      days: { min: 5, max: 7 },
       proTip: 'Pack them as tightly as possible, standing upright. Beans that float above the brine will go soft and may mould. A tight pack is a safe pack.',
     },
     vinegar: {
@@ -254,6 +273,7 @@ Heat until dissolved.`,
 • ½ tsp chili flakes
 • Optional: 1 tsp mustard seeds`,
       timeline: 'Ready in 3–5 days in the fridge. Keeps up to 2 months.',
+      days: { min: 3, max: 5 },
       proTip: 'The 30-second blanch before pickling is the difference between vibrant green beans and dull olive ones. Ice bath immediately after — don\'t skip it.',
     },
   },
@@ -275,6 +295,7 @@ Stir until dissolved.`,
 • 1 tsp coriander seeds
 • Optional: 1 small beetroot, sliced — turns the entire jar pink`,
       timeline: 'Ready in 7–14 days at room temperature. Cauliflower is porous and absorbs brine quickly — it gets very tangy.',
+      days: { min: 7, max: 14 },
       proTip: 'Add one small beetroot to the jar. It turns the cauliflower a stunning magenta within 48 hours and adds a subtle earthiness. Romanian grandmothers have been doing this for centuries.',
     },
     vinegar: {
@@ -296,6 +317,7 @@ Heat until dissolved. The turmeric turns the brine — and everything it touches
 • ½ tsp chili flakes
 • 2–3 bay leaves`,
       timeline: 'Ready in 5–7 days in the fridge. The golden colour deepens over the first 3 days.',
+      days: { min: 5, max: 7 },
       proTip: 'Add the turmeric directly to the brine before heating — it distributes evenly and the colour is stunning. Wear an apron; turmeric stains are permanent.',
     },
   },
@@ -316,6 +338,7 @@ Stir until dissolved.`,
 • 1 tsp coriander seeds
 • Optional: a few sprigs of fresh dill`,
       timeline: 'Ready in 3–5 days at room temperature. The sharp peppery bite mellows dramatically — fermented radishes are almost sweet.',
+      days: { min: 3, max: 5 },
       proTip: 'Mix radish varieties if you can — French breakfast, watermelon radish, daikon. Different sizes and colours make a visually beautiful jar.',
     },
     vinegar: {
@@ -335,6 +358,7 @@ Heat gently until dissolved. Rice vinegar gives a lighter, cleaner result.`,
 • Optional: 1 tsp sesame seeds (add after pickling, before serving)
 • Optional: a few slices of fresh ginger`,
       timeline: 'Ready in 1–2 days in the fridge. Keeps up to 3 weeks — they get more tender over time.',
+      days: { min: 1, max: 2 },
       proTip: 'Rice vinegar is worth seeking out here — it\'s lighter and less sharp than white vinegar, which lets the natural sweetness of the radish come through.',
     },
   },
@@ -357,6 +381,7 @@ The cabbage creates its own brine when massaged with salt.`,
 • Optional: 200g grated carrot (adds colour and slight sweetness)
 Note: Traditional sauerkraut uses only cabbage and salt — nothing else needed.`,
       timeline: 'Tangy after 7 days. Better at 14 days. Best at 3–4 weeks. Keeps for months in the fridge once fermented.',
+      days: { min: 7, max: 21 },
       proTip: 'The most important thing: keep the cabbage submerged below the brine. Any cabbage above the liquid will mould. Press it down every day for the first week.',
     },
     vinegar: {
@@ -377,6 +402,7 @@ Heat until dissolved.`,
 • ½ tsp black peppercorns
 • Optional: ½ tsp chili flakes`,
       timeline: 'Ready in 24–48 hours in the fridge. Keeps up to 3 weeks. Great for slaws and tacos.',
+      days: { min: 1, max: 2 },
       proTip: 'This is not sauerkraut — it\'s a quick-pickled slaw. It won\'t have live cultures, but it\'s crunchy, tangy, and ready in a day. Both have their place.',
     },
   },
@@ -399,6 +425,7 @@ Stir until dissolved.`,
 • Optional: a few sprigs of fresh thyme or rosemary
 Note: Garlic is the aromatic here — let it be the star.`,
       timeline: 'Edible at 2 weeks. Good at 30 days. Exceptional at 60+ days. This is a long game pickle.',
+      days: { min: 14, max: 30 },
       proTip: 'Fermented garlic turns slightly blue or green in the jar — this is completely normal. It\'s a chemical reaction between the allicin and the brine. It\'s safe, and the flavour is extraordinary.',
     },
     vinegar: {
@@ -418,6 +445,7 @@ Heat gently until dissolved.`,
 • Optional: 1 small rosemary sprig
 • Optional: ½ tsp chili flakes`,
       timeline: 'Ready in 2 weeks in the fridge. Better at 4 weeks. Keeps up to 6 months.',
+      days: { min: 14, max: 14 },
       proTip: 'The honey-garlic brine becomes something remarkable after a month — slightly thick, deeply flavoured, and incredible drizzled on cheese or used in salad dressings.',
     },
   },
@@ -440,6 +468,7 @@ Stir until dissolved.`,
 • Optional: ½ tsp chili flakes
 • Optional: a few sprigs of fresh tarragon`,
       timeline: 'Ready in 5–10 days at room temperature. Asparagus ferments quickly — taste from day 4.',
+      days: { min: 5, max: 10 },
       proTip: 'Use a tall jar and pack them standing upright. They look spectacular, ferment evenly, and are easier to pull out without breaking.',
     },
     vinegar: {
@@ -460,6 +489,7 @@ Heat until dissolved.`,
 • ½ tsp chili flakes
 • Optional: a few thin lemon slices`,
       timeline: 'Ready in 3–5 days in the fridge. Keeps up to 2 months. Makes an exceptional bloody mary garnish.',
+      days: { min: 3, max: 5 },
       proTip: 'Add a few thin lemon slices to the jar — the citrus brightens the brine and the asparagus absorbs it beautifully. Magazine-worthy results.',
     },
   },
@@ -482,6 +512,7 @@ Stir until dissolved.`,
 • 2–3 bay leaves
 • Optional: a few sprigs of fresh basil (add after fermentation)`,
       timeline: 'Ready in 5–7 days at room temperature. Mix red, yellow, and orange for a visually stunning jar.',
+      days: { min: 5, max: 7 },
       proTip: 'Use a mix of colours — red, yellow, and orange peppers all ferment at the same rate and the jar looks incredible. Avoid green peppers alone as they become bitter.',
     },
     vinegar: {
@@ -502,6 +533,7 @@ Heat until dissolved.`,
 • 1 tsp oregano (dried)
 • Optional: ½ tsp chili flakes`,
       timeline: 'Ready in 3–5 days in the fridge. Keeps up to 2 months. Great on sandwiches, pizza, and antipasto boards.',
+      days: { min: 3, max: 5 },
       proTip: 'A quick 5-minute roast under the grill before pickling transforms the flavour entirely — smoky, sweet, deeply savoury. The extra step is well worth it.',
     },
   },

@@ -1,17 +1,21 @@
 import { InfoNote, CelebrationBanner, ProgressMeter } from '../design-system'
-import { parseMaxDays, getFermentationProgress } from '../utils/parseTimeline'
+import type { JarState } from '../domain/fermentation'
 
 interface Props {
+  state: JarState
   dateStarted: string
-  timeline: string
-  status: string
 }
 
-export function FermentationProgress({ dateStarted, timeline, status }: Props) {
-  const maxDays = parseMaxDays(timeline)
-  const progress = getFermentationProgress(dateStarted, maxDays)
+const formatDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
 
-  if (status === 'draft') return (
+function remainingLabel(daysRemaining: number): string {
+  if (daysRemaining < 1) return `${Math.ceil(daysRemaining * 24)}h left`
+  const daysLeft = Math.ceil(daysRemaining)
+  return `${daysLeft} day${daysLeft === 1 ? '' : 's'} left`
+}
+
+export function FermentationProgress({ state, dateStarted }: Props) {
+  if (state.phase === 'draft') return (
     <InfoNote
       icon="📝"
       title="Draft jar"
@@ -19,26 +23,23 @@ export function FermentationProgress({ dateStarted, timeline, status }: Props) {
     />
   )
 
-  if (status === 'eaten') return (
+  if (state.phase === 'eaten') return (
     <CelebrationBanner icon="😋" label="All gone!" />
   )
 
-  const targetDate = new Date(dateStarted)
-  targetDate.setDate(targetDate.getDate() + maxDays)
-  const readyDateStr = targetDate.toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'long',
-  })
+  const isReady = state.phase === 'ready'
+  const readyDateStr = formatDay(state.readyDate)
 
   return (
     <ProgressMeter
-      isReady={progress.isReady}
-      icon={progress.isReady ? '🎉' : '⏳'}
-      title={progress.isReady ? 'Ready to eat!' : 'Fermenting...'}
-      badgeLabel={progress.label}
-      percent={progress.percentComplete}
-      footerLeft={`Started ${new Date(dateStarted).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`}
-      footerRight={progress.isReady ? `Ready since ${readyDateStr}` : `Ready around ${readyDateStr}`}
-      subFooter={progress.isReady ? undefined : `Day ${Math.floor(progress.daysElapsed)} of ${maxDays} · ${Math.round(progress.percentComplete)}% there`}
+      isReady={isReady}
+      icon={isReady ? '🎉' : '⏳'}
+      title={isReady ? 'Ready to eat!' : 'Fermenting...'}
+      badgeLabel={isReady ? 'Ready! 🎉' : remainingLabel(state.daysRemaining)}
+      percent={state.percent}
+      footerLeft={`Started ${formatDay(new Date(dateStarted))}`}
+      footerRight={isReady ? `Ready since ${readyDateStr}` : `Ready around ${readyDateStr}`}
+      subFooter={isReady ? undefined : `Day ${Math.floor(state.daysElapsed)} of ${state.days.max} · ${Math.round(state.percent)}% there`}
     />
   )
 }

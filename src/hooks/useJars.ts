@@ -1,6 +1,9 @@
 import { useState, useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
+/** What the user chose. Ready-ness is never stored; see Phase in domain/fermentation. */
+export type JarStatus = 'draft' | 'fermenting' | 'eaten';
+
 export interface Jar {
   id: string;
   name: string;
@@ -9,7 +12,7 @@ export interface Jar {
   brineType: 'salt' | 'vinegar';
   spices: string[];
   dateStarted: string;
-  status: 'draft' | 'fermenting' | 'ready' | 'eaten';
+  status: JarStatus;
   grams: number;
   jarSize: string;
 }
@@ -19,8 +22,13 @@ const STORAGE_KEY = 'brineandshine_jars';
 function loadJars(): Jar[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const jars = raw ? (JSON.parse(raw) as Partial<Jar>[]) : [];
-    return jars.map(j => ({ grams: 800, jarSize: 'medium', additionalIngredients: [], ...j } as Jar));
+    const jars = raw ? (JSON.parse(raw) as (Partial<Omit<Jar, 'status'>> & { status?: string })[]) : [];
+    return jars.map(j => ({
+      grams: 800, jarSize: 'medium', additionalIngredients: [],
+      ...j,
+      // 'ready' used to be a stored status; it is now worked out from the dates.
+      status: j.status === 'ready' ? 'fermenting' : j.status,
+    } as Jar));
   } catch {
     return [];
   }
