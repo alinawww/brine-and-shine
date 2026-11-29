@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useJars } from '../hooks/useJars';
-import { ingredientsBySlug, INGREDIENTS, READY_MADE } from '../data/ingredients';
+import { ingredientsBySlug, READY_MADE } from '../data/ingredients';
 import StatusBadge from '../components/StatusBadge';
 import { getScaledRecipe } from '../utils/scaleRecipe';
 import { spicesBySlug } from '../data/spices';
@@ -37,7 +37,6 @@ export default function JarDetail() {
   }
 
   const ingredient = ingredientsBySlug[jar.ingredient];
-  const ingredientData = INGREDIENTS.find(i => i.id === jar.ingredient);
   const readyMadeIngredient = READY_MADE.find(i => i.id === jar.ingredient);
   const scaledRecipe = getScaledRecipe(jar.ingredient, jar.brineType, jar.grams);
   const days = daysSince(jar.dateStarted);
@@ -293,7 +292,7 @@ export default function JarDetail() {
                   fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600, color: '#2A1A4E',
                 }}>
                   <span>{ing?.emoji ?? '🥬'}</span>
-                  {ingredientData?.name ?? ingId}
+                  {ing?.name ?? ingId}
                 </div>
               );
             })}
