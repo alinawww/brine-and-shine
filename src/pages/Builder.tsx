@@ -8,6 +8,7 @@ import SpiceSelector from '../components/SpiceSelector';
 import RecipeCard, { renderLines, AromaticsDiff } from '../components/RecipeCard';
 import ReadyMadeRecipeCard from '../components/ReadyMadeRecipeCard';
 import { COMPATIBILITY } from '../data/compatibility';
+import { toDateInputValue, toStartedAt } from '../domain/startDate';
 import { spices as SPICES } from '../data/spices';
 
 // ── Helpers ──────────────────────────────────────────────────
@@ -72,7 +73,7 @@ export default function Builder() {
     () => slugIngredient ? `My ${slugIngredient.name}` : ''
   );
   const [dateStarted, setDateStarted] = useState<string>(
-    () => new Date().toISOString().slice(0, 10)
+    () => toDateInputValue(new Date())
   );
   const [isDraft, setIsDraft]                         = useState(false);
   const [additionalIngredients, setAdditionalIngredients] = useState<string[]>([]);
@@ -168,7 +169,7 @@ export default function Builder() {
       additionalIngredients,
       brineType,
       spices: selectedSpices,
-      dateStarted,
+      dateStarted: toStartedAt(dateStarted, new Date()),
       status,
       grams: activeGrams,
       jarSize: inputMode === 'jarsize' ? jarSize : 'custom',
