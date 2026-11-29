@@ -507,7 +507,7 @@ export default function Home() {
           <div>
             <h1 style={{
               fontFamily: 'var(--font-display)',
-              fontSize: isMobile ? 'clamp(48px, 12vw, 132px)' : 'clamp(64px, 9vw, 132px)',
+              fontSize: isMobile ? 'clamp(48px, 12vw, 132px)' : 'clamp(56px, 7vw, 112px)',
               lineHeight: 0.95, letterSpacing: '0.005em',
               color: '#2A1A4E', margin: '0 0 24px',
             }}>
