@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router';
 import { drinksBySlug } from '../data/drinks';
 import { IngredientIcon } from '../design-system/icons/VeggieIcons';
+import type { MetaFunction } from 'react-router';
+import { pageMeta } from '../seo/meta';
 
 function ProTipCard({ text }: { text: string }) {
   const [hover, setHover] = useState(false);
@@ -38,6 +40,16 @@ function ProTipCard({ text }: { text: string }) {
     </section>
   );
 }
+
+export const meta: MetaFunction = ({ params }) => {
+  const drink = params.slug ? drinksBySlug[params.slug] : undefined;
+  if (!drink) return pageMeta({ title: 'Drink not found', noindex: true });
+  return pageMeta({
+    title: `How to make ${drink.name.toLowerCase()} at home`,
+    description: drink.desc,
+    path: `/drink/${drink.id}`,
+  });
+};
 
 export default function DrinkDetail() {
   const { slug } = useParams<{ slug: string }>();

@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router';
 import { INGREDIENTS, READY_MADE, type ReadyMade } from '../data/ingredients';
 import { IngredientIcon } from '../design-system/icons/VeggieIcons';
 import { StickyNote } from '../design-system';
 import { BRINE_VARIANTS } from '../data/brineVariants';
+import type { MetaFunction } from 'react-router';
+import { pageMeta } from '../seo/meta';
 
 // ── Line renderer ─────────────────────────────────────────────
 
@@ -280,6 +282,17 @@ function GuideCustomIngredient({ ingredient }: { ingredient: CustomIngredient })
 }
 
 // ── Guide page ───────────────────────────────────────────────
+
+export const meta: MetaFunction = ({ params }) => {
+  const item = [...INGREDIENTS, ...READY_MADE].find(i => i.id === params.slug);
+  if (!item) return pageMeta({ title: 'Ingredient not found', noindex: true });
+  const isReadyMade = item.cardType === 'readymade';
+  return pageMeta({
+    title: isReadyMade ? `${item.name} recipe` : `How to pickle ${item.name.toLowerCase()}`,
+    description: item.desc,
+    path: `/ingredient/${item.id}`,
+  });
+};
 
 export default function Guide() {
   const { slug } = useParams<{ slug: string }>();

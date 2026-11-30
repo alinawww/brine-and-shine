@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate, Link, useSearchParams } from 'react-router';
 import { INGREDIENTS, READY_MADE, ingredientsBySlug } from '../data/ingredients';
 import { JAR_SIZES, getScaledRecipe, type JarSize } from '../utils/scaleRecipe';
 import { useJars } from '../hooks/useJars';
-import { useWindowWidth } from '../hooks/useWindowWidth';
 import SpiceSelector from '../components/SpiceSelector';
 import RecipeCard, { renderLines, AromaticsDiff } from '../components/RecipeCard';
 import ReadyMadeRecipeCard from '../components/ReadyMadeRecipeCard';
 import { COMPATIBILITY } from '../data/compatibility';
 import { toDateInputValue, toStartedAt } from '../domain/startDate';
 import { spices as SPICES } from '../data/spices';
+import type { MetaFunction } from 'react-router';
+import { pageMeta } from '../seo/meta';
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -46,12 +47,17 @@ function SectionHeading({ children, done }: { children: React.ReactNode; done?: 
 
 // ── Builder ──────────────────────────────────────────────────
 
+export const meta: MetaFunction = () => pageMeta({
+  title: 'Build a jar',
+  description: 'Choose an ingredient, brine and spices, and get a scaled recipe with salt and vinegar amounts for your jar size.',
+  path: '/build',
+});
+
 export default function Builder() {
   const { slug } = useParams<{ slug?: string }>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { addJar } = useJars();
-  const isMobile = useWindowWidth() < 1024;
 
   const brineFromUrl = searchParams.get('brine') as 'salt' | 'vinegar' | null;
   const slugIngredient = slug ? (INGREDIENTS.find(i => i.id === slug) ?? null) : null;
@@ -498,10 +504,7 @@ export default function Builder() {
   return (
     <div style={{ position: 'relative', minHeight: '100vh' }}>
       {maximizedOverlay}
-      <div style={{
-        maxWidth: 1200, margin: '0 auto',
-        padding: isMobile ? '24px 20px 60px' : '48px 56px 80px',
-      }}>
+      <div className="pt-6 px-5 pb-[60px] lg:pt-12 lg:px-14 lg:pb-20" style={{ maxWidth: 1200, margin: '0 auto' }}>
         <Link
           to={backHref}
           style={{
@@ -532,9 +535,8 @@ export default function Builder() {
         </h1>
 
         {/* ── Two-column grid ── */}
-        <div style={{
+        <div className="grid-cols-1 lg:grid-cols-2" style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
           gap: 96,
           alignItems: 'start',
         }}>
@@ -699,8 +701,8 @@ export default function Builder() {
                 </div>
 
                 {/* Mobile: recipe card above step 5 */}
-                {isMobile && (scaledRecipe || (isReadyMade && readyMadeRecipe)) && (
-                  <div style={{ marginBottom: 40 }}>
+                {(scaledRecipe || (isReadyMade && readyMadeRecipe)) && (
+                  <div className="lg:hidden" style={{ marginBottom: 40 }}>
                     {recipeCardEl}
                   </div>
                 )}
@@ -802,11 +804,9 @@ export default function Builder() {
           </form>
 
           {/* ── Right: sticky recipe card (desktop only) ── */}
-          {!isMobile && (
-            <div style={{ position: 'sticky', top: 24 }}>
-              {recipeCardEl}
-            </div>
-          )}
+          <div className="hidden lg:block" style={{ position: 'sticky', top: 24 }}>
+            {recipeCardEl}
+          </div>
         </div>
       </div>
     </div>

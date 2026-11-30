@@ -1,11 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useJars } from '../hooks/useJars';
 import { ingredientsBySlug } from '../data/ingredients';
 import StatusBadge from '../components/StatusBadge';
 import { getJarState, type Phase } from '../domain/fermentation';
 import { formatStartDate } from '../domain/startDate';
+import type { MetaFunction } from 'react-router';
+import { pageMeta } from '../seo/meta';
 
 const PHASE_ORDER: Phase[] = ['ready', 'fermenting', 'draft', 'eaten'];
+
+export const meta: MetaFunction = () => pageMeta({ title: 'My jars', noindex: true });
 
 export default function MyJars() {
   const { jars, deleteJar } = useJars();
