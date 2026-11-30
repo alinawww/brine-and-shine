@@ -9,7 +9,7 @@ import { INGREDIENTS, READY_MADE, type GridItem } from '../data/ingredients';
 import { DRINKS, type Drink } from '../data/drinks';
 import { getFermentDays, getJarState } from '../domain/fermentation';
 import type { MetaFunction } from 'react-router';
-import { pageMeta, SITE_NAME } from '../seo/meta';
+import { pageMeta } from '../seo/meta';
 
 // ── Helpers ─────────────────────────────────────────────────
 
@@ -52,12 +52,12 @@ function BubbleField({ variant }: { variant: 'dark' | 'light' | 'lime' }) {
 // ── Grid card ────────────────────────────────────────────────
 
 function GridCard({
-  item, index, isSelected, onNavigate,
+  item, index, isSelected, href,
 }: {
   item: GridItem | Drink;
   index: number;
   isSelected: boolean;
-  onNavigate: (id: string) => void;
+  href: string;
 }) {
   const [hover, setHover] = useState(false);
 
@@ -94,9 +94,10 @@ function GridCard({
     ? (isReadyMade ? '#2A1A4E' : isSalt ? '#D4E842' : '#F4845A')
     : (isReadyMade ? 'rgba(42,26,78,0.7)' : isSalt ? 'rgba(253,244,227,0.7)' : '#7A5A9E');
 
+  // A real anchor so crawlers can follow it; the card styling stays on <article>.
   return (
+    <Link to={href} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
     <article
-      onClick={() => onNavigate(item.id)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       className="rounded-[20px] p-4 md:rounded-[28px] md:p-[22px]"
@@ -205,6 +206,7 @@ function GridCard({
         </svg>
       </div>
     </article>
+    </Link>
   );
 }
 
@@ -441,8 +443,8 @@ function SortToggle({ sort, setSort }: { sort: SortKey; setSort: (s: SortKey) =>
 const ALL_ITEMS: GridItem[] = [...INGREDIENTS, ...READY_MADE];
 
 export const meta: MetaFunction = () => pageMeta({
-  title: SITE_NAME,
-  description: "Pickling and fermentation guides for cucumbers, cabbage, kombucha and more: brine ratios, spice blends, and honest timelines. Build a jar and track it day by day.",
+  title: 'Pickling & fermentation guides',
+  description: "Step-by-step pickling and fermentation guides for cucumbers, kimchi, sauerkraut, kombucha and more: brine ratios, spice blends, and honest timelines. Build a jar and track it day by day.",
   path: '/',
 });
 
@@ -661,7 +663,7 @@ export default function Home() {
               item={item}
               index={i}
               isSelected={selected === item.id}
-              onNavigate={id => navigate(`/ingredient/${id}`)}
+              href={`/ingredient/${item.id}`}
             />
           ))}
         </section>
@@ -702,7 +704,7 @@ export default function Home() {
               item={drink}
               index={i}
               isSelected={selected === drink.id}
-              onNavigate={id => navigate(`/drink/${id}`)}
+              href={`/drink/${drink.id}`}
             />
           ))}
         </section>

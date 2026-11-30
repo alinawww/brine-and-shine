@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router'
 
-export const SITE_URL = 'https://brinenshine.com'
+export const SITE_URL = 'https://www.brinenshine.com'
 export const SITE_NAME = 'Brine & Shine'
 export const DEFAULT_DESCRIPTION =
   "Pick an ingredient. We'll set you up with a brine ratio, a spice blend, and a timeline that doesn't lie."
