@@ -32,7 +32,7 @@ export const MEAL_PAIRINGS: Record<string, {
       { emoji: '🫙', name: 'Use the Brine', desc: 'Add jalapeño brine to salad dressings, marinades, or cocktails.' },
     ],
   },
-  redOnion: {
+  'red-onion': {
     note: 'Quick-pickled red onion is the simplest way to instantly upgrade a dish.',
     meals: [
       { emoji: '🌮', name: 'Tacos', desc: 'Carnitas, fish, or veggie tacos all benefit from pickled red onion.' },
@@ -52,7 +52,7 @@ export const MEAL_PAIRINGS: Record<string, {
       { emoji: '🥚', name: 'Devilled Eggs', desc: 'Slice pickled beet alongside — the colour contrast is stunning.' },
     ],
   },
-  greenBean: {
+  'green-bean': {
     note: 'Dilly beans are the snack pickle. They also make incredible bloody mary garnishes.',
     meals: [
       { emoji: '🍸', name: 'Bloody Mary', desc: 'A dilly bean in a bloody mary is the definitive garnish.' },
@@ -112,7 +112,7 @@ export const MEAL_PAIRINGS: Record<string, {
       { emoji: '🥗', name: 'Spring Salads', desc: 'Chop and toss into a salad with shaved parmesan.' },
     ],
   },
-  bellPepper: {
+  'bell-pepper': {
     note: 'Pickled bell peppers are sweet, tangy, and endlessly versatile.',
     meals: [
       { emoji: '🍕', name: 'Pizza & Flatbreads', desc: 'Adds sweetness and a pop of colour to any pizza.' },

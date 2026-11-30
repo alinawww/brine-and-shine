@@ -147,7 +147,7 @@ Heat until dissolved, then cool slightly.`,
     },
   },
 
-  redOnion: {
+  'red-onion': {
     salt: {
       brine: `**For 1kg red onions:**
 • 1L cold water
@@ -234,7 +234,7 @@ Heat until dissolved. Pour warm.`,
     },
   },
 
-  greenBean: {
+  'green-bean': {
     salt: {
       brine: `**For 1kg green beans:**
 • 1L cold water
@@ -494,7 +494,7 @@ Heat until dissolved.`,
     },
   },
 
-  bellPepper: {
+  'bell-pepper': {
     salt: {
       brine: `**For 1kg bell peppers:**
 • 1L cold water

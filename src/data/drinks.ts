@@ -55,7 +55,7 @@ const RAW_DRINKS: RawDrink[] = [
     ],
   },
   {
-    id: 'waterKefir',
+    id: 'water-kefir',
     name: 'Water Kefir',
     origin: 'Mexico / Caucasus',
     emoji: '💧',
@@ -139,7 +139,7 @@ const RAW_DRINKS: RawDrink[] = [
     ],
   },
   {
-    id: 'junTea',
+    id: 'jun-tea',
     name: 'Jun Tea',
     origin: 'Tibet / Himalayas',
     emoji: '🍯',
@@ -167,7 +167,7 @@ const RAW_DRINKS: RawDrink[] = [
     ],
   },
   {
-    id: 'gingerBeer',
+    id: 'ginger-beer',
     name: 'Ginger Beer',
     origin: 'England',
     emoji: '🔥',
@@ -195,7 +195,7 @@ const RAW_DRINKS: RawDrink[] = [
     ],
   },
   {
-    id: 'beetKvass',
+    id: 'beet-kvass',
     name: 'Beet Kvass',
     origin: 'Ukraine / Russia',
     emoji: '❤️',
@@ -223,7 +223,7 @@ const RAW_DRINKS: RawDrink[] = [
     ],
   },
   {
-    id: 'milkKefir',
+    id: 'milk-kefir',
     name: 'Milk Kefir',
     origin: 'Caucasus Mountains',
     emoji: '🥛',

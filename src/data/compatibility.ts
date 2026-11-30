@@ -4,63 +4,63 @@ export const COMPATIBILITY: Record<string, {
   note: string
 }> = {
   cucumber: {
-    salt: ['garlic', 'greenBean', 'cabbage', 'radish'],
-    vinegar: ['redOnion', 'carrot', 'bellPepper', 'jalapeno'],
+    salt: ['garlic', 'green-bean', 'cabbage', 'radish'],
+    vinegar: ['red-onion', 'carrot', 'bell-pepper', 'jalapeno'],
     note: 'Classic dill pickle companions',
   },
   carrot: {
-    salt: ['greenBean', 'cauliflower', 'radish', 'beet'],
-    vinegar: ['jalapeno', 'redOnion', 'cauliflower', 'bellPepper'],
+    salt: ['green-bean', 'cauliflower', 'radish', 'beet'],
+    vinegar: ['jalapeno', 'red-onion', 'cauliflower', 'bell-pepper'],
     note: 'Mixed veg pickles — hold their crunch together',
   },
   jalapeno: {
     salt: ['garlic', 'carrot', 'radish'],
-    vinegar: ['carrot', 'redOnion', 'cauliflower', 'bellPepper'],
+    vinegar: ['carrot', 'red-onion', 'cauliflower', 'bell-pepper'],
     note: 'Escabeche-style — classic Mexican mixed pickle',
   },
-  redOnion: {
+  'red-onion': {
     salt: ['beet', 'cabbage', 'radish'],
-    vinegar: ['carrot', 'bellPepper', 'cucumber', 'jalapeno'],
+    vinegar: ['carrot', 'bell-pepper', 'cucumber', 'jalapeno'],
     note: 'Adds sweetness and colour to any mixed jar',
   },
   beet: {
-    salt: ['cabbage', 'carrot', 'redOnion', 'radish'],
-    vinegar: ['carrot', 'redOnion'],
+    salt: ['cabbage', 'carrot', 'red-onion', 'radish'],
+    vinegar: ['carrot', 'red-onion'],
     note: 'Turns everything in the jar a beautiful magenta',
   },
-  greenBean: {
+  'green-bean': {
     salt: ['cucumber', 'carrot', 'cauliflower', 'garlic'],
-    vinegar: ['carrot', 'cauliflower', 'bellPepper'],
+    vinegar: ['carrot', 'cauliflower', 'bell-pepper'],
     note: 'Classic mixed veg — holds its snap alongside other firm veg',
   },
   cauliflower: {
-    salt: ['carrot', 'greenBean', 'beet', 'radish'],
-    vinegar: ['carrot', 'jalapeno', 'bellPepper', 'redOnion'],
+    salt: ['carrot', 'green-bean', 'beet', 'radish'],
+    vinegar: ['carrot', 'jalapeno', 'bell-pepper', 'red-onion'],
     note: 'Romanian murături-style — great in mixed winter jars',
   },
   radish: {
-    salt: ['carrot', 'cucumber', 'beet', 'greenBean'],
-    vinegar: ['carrot', 'redOnion', 'jalapeno'],
+    salt: ['carrot', 'cucumber', 'beet', 'green-bean'],
+    vinegar: ['carrot', 'red-onion', 'jalapeno'],
     note: 'Adds peppery depth and visual contrast',
   },
   cabbage: {
-    salt: ['carrot', 'beet', 'radish', 'redOnion'],
-    vinegar: ['carrot', 'redOnion'],
+    salt: ['carrot', 'beet', 'radish', 'red-onion'],
+    vinegar: ['carrot', 'red-onion'],
     note: 'Curtido and kimchi-style — ferments well with root veg',
   },
   garlic: {
-    salt: ['cucumber', 'greenBean', 'carrot', 'cauliflower'],
+    salt: ['cucumber', 'green-bean', 'carrot', 'cauliflower'],
     vinegar: ['jalapeno', 'carrot', 'asparagus'],
     note: 'Flavour enhancer — works with almost everything',
   },
   asparagus: {
-    salt: ['garlic', 'greenBean', 'carrot'],
-    vinegar: ['garlic', 'carrot', 'bellPepper'],
+    salt: ['garlic', 'green-bean', 'carrot'],
+    vinegar: ['garlic', 'carrot', 'bell-pepper'],
     note: 'Best in elegant mixed jars — pairs with firm veg',
   },
-  bellPepper: {
-    salt: ['carrot', 'cauliflower', 'greenBean'],
-    vinegar: ['jalapeno', 'redOnion', 'carrot', 'cauliflower'],
+  'bell-pepper': {
+    salt: ['carrot', 'cauliflower', 'green-bean'],
+    vinegar: ['jalapeno', 'red-onion', 'carrot', 'cauliflower'],
     note: 'Adds sweetness and colour — great in antipasto-style jars',
   },
 }
