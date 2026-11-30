@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /jars
 
-Sitemap: https://brinenshine.com/sitemap.xml
+Sitemap: https://www.brinenshine.com/sitemap.xml
