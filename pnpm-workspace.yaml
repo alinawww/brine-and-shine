@@ -1,2 +1,10 @@
+packages:
+  - '.'
+
+# pnpm 12+
 allowBuilds:
   esbuild: true
+
+# pnpm 9/10 (e.g. on Vercel)
+onlyBuiltDependencies:
+  - esbuild
