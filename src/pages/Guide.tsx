@@ -6,6 +6,7 @@ import { StickyNote } from '../design-system';
 import { BRINE_VARIANTS } from '../data/brineVariants';
 import type { MetaFunction } from 'react-router';
 import { pageMeta } from '../seo/meta';
+import { recipeJsonLd } from '../seo/recipe';
 
 // ── Line renderer ─────────────────────────────────────────────
 
@@ -287,11 +288,15 @@ export const meta: MetaFunction = ({ params }) => {
   const item = [...INGREDIENTS, ...READY_MADE].find(i => i.id === params.slug);
   if (!item) return pageMeta({ title: 'Ingredient not found', noindex: true });
   const isReadyMade = item.cardType === 'readymade';
-  return pageMeta({
-    title: isReadyMade ? `${item.name} recipe` : `How to pickle ${item.name.toLowerCase()}`,
-    description: item.desc,
-    path: `/ingredient/${item.id}`,
-  });
+  const recipe = recipeJsonLd(item.id);
+  return [
+    ...pageMeta({
+      title: isReadyMade ? `${item.name} recipe` : `How to pickle ${item.name.toLowerCase()}`,
+      description: item.desc,
+      path: `/ingredient/${item.id}`,
+    }),
+    ...(recipe ? [{ 'script:ld+json': recipe }] : []),
+  ];
 };
 
 export default function Guide() {
