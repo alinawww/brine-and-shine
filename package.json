@@ -4,23 +4,27 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "react-router dev",
+    "build": "tsc -b && react-router build",
+    "typecheck": "tsc -b",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --outDir build/client",
     "test": "vitest run"
   },
   "dependencies": {
+    "@react-router/node": "7.15.1",
     "@vercel/analytics": "^2.0.1",
+    "isbot": "^5.2.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router-dom": "^7.15.1",
+    "react-router": "7.15.1",
     "uuid": "^14.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.60.0",
+    "@react-router/dev": "7.15.1",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tailwindcss/vite": "^4.3.0",
     "@types/babel__core": "^7.20.5",

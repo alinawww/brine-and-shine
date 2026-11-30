@@ -123,7 +123,7 @@ export const MILESTONES: Record<string, Milestone[]> = {
     },
   ],
 
-  redOnion: [
+  'red-onion': [
     {
       day: 0.04,
       type: 'fact',
@@ -186,7 +186,7 @@ export const MILESTONES: Record<string, Milestone[]> = {
     },
   ],
 
-  greenBean: [
+  'green-bean': [
     {
       day: 1,
       type: 'fact',
@@ -409,7 +409,7 @@ export const MILESTONES: Record<string, Milestone[]> = {
     },
   ],
 
-  bellPepper: [
+  'bell-pepper': [
     {
       day: 1,
       type: 'fact',

@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useJars } from './useJars'
+import { createLocalStore, useLocalStore } from './localStore'
 import type { Milestone } from '../data/milestones'
 import { getJarState } from '../domain/fermentation'
 
@@ -13,37 +14,28 @@ export interface Notification {
   readAt?: string
 }
 
-const STORAGE_KEY = 'brineandshine_notifications'
-const READ_KEY = 'brineandshine_notifications_read'
+const NO_NOTIFICATIONS: Notification[] = []
+const NO_READ_IDS = new Set<string>()
 
-function loadNotifications(): Notification[] {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-  } catch { return [] }
-}
-
-function loadReadIds(): Set<string> {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(READ_KEY) ?? '[]'))
-  } catch { return new Set() }
-}
-
-function saveNotifications(notifications: Notification[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications))
-}
-
-function saveReadIds(ids: Set<string>) {
-  localStorage.setItem(READ_KEY, JSON.stringify([...ids]))
-}
+const notificationStore = createLocalStore<Notification[]>(
+  'brineandshine_notifications',
+  raw => JSON.parse(raw ?? '[]'),
+  NO_NOTIFICATIONS,
+)
+const readStore = createLocalStore<Set<string>>(
+  'brineandshine_notifications_read',
+  raw => new Set(JSON.parse(raw ?? '[]')),
+  NO_READ_IDS,
+)
 
 export function useNotifications() {
   const { jars } = useJars()
-  const [notifications, setNotifications] = useState<Notification[]>(loadNotifications)
-  const [readIds, setReadIds] = useState<Set<string>>(loadReadIds)
+  const notifications = useLocalStore(notificationStore)
+  const readIds = useLocalStore(readStore)
 
   const generateNotifications = useCallback(() => {
     const now = new Date()
-    const existing = loadNotifications()
+    const existing = notificationStore.get()
     const existingIds = new Set(existing.map(n => n.id))
     const newNotifications: Notification[] = []
 
@@ -70,8 +62,7 @@ export function useNotifications() {
         .sort((a, b) =>
           new Date(b.triggeredAt).getTime() - new Date(a.triggeredAt).getTime()
         )
-      saveNotifications(updated)
-      setNotifications(updated)
+      notificationStore.set(updated)
     }
   }, [jars])
 
@@ -80,22 +71,16 @@ export function useNotifications() {
   }, [generateNotifications])
 
   const markRead = useCallback((notifId: string) => {
-    const updated = new Set([...readIds, notifId])
-    setReadIds(updated)
-    saveReadIds(updated)
+    readStore.set(new Set([...readIds, notifId]))
   }, [readIds])
 
   const markAllRead = useCallback(() => {
-    const allIds = new Set(notifications.map(n => n.id))
-    setReadIds(allIds)
-    saveReadIds(allIds)
+    readStore.set(new Set(notifications.map(n => n.id)))
   }, [notifications])
 
   const clearAll = useCallback(() => {
-    saveNotifications([])
-    saveReadIds(new Set())
-    setNotifications([])
-    setReadIds(new Set())
+    notificationStore.set([])
+    readStore.set(new Set())
   }, [])
 
   const unreadNotifications = notifications.filter(n => !readIds.has(n.id))

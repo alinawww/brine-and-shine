@@ -74,7 +74,7 @@ describe('getJarState: phase and progress', () => {
   })
 
   it('handles hour-scale ferments', () => {
-    const onion = jar({ ingredient: 'redOnion', brineType: 'vinegar' }) // 1 hour
+    const onion = jar({ ingredient: 'red-onion', brineType: 'vinegar' }) // 1 hour
     expect(getJarState(onion, daysAfterStart(hours(0.5))).phase).toBe('fermenting')
     expect(getJarState(onion, daysAfterStart(hours(0.5))).percent).toBeCloseTo(50)
     expect(getJarState(onion, daysAfterStart(hours(1))).phase).toBe('ready')

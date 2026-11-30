@@ -505,16 +505,16 @@ const ICON_MAP: Record<string, FC<IconProps>> = {
   // Custom ingredients
   asparagus:     AsparagusIcon,
   beet:          BeetIcon,
-  bellPepper:    BellPepperIcon,
+  'bell-pepper': BellPepperIcon,
   cabbage:       CabbageIcon,
   carrot:        CarrotIcon,
   cauliflower:   CauliflowerIcon,
   cucumber:      CucumberIcon,
   garlic:        GarlicIcon,
-  greenBean:     GreenBeanIcon,
+  'green-bean':  GreenBeanIcon,
   jalapeno:      JalapenoIcon,
   radish:        RadishIcon,
-  redOnion:      RedOnionIcon,
+  'red-onion':   RedOnionIcon,
   // Classic recipes (READY_MADE ids)
   curtido:                   CurtidoIcon,
   'gajar-gobhi-shalgam':     GajarGobhiIcon,
@@ -526,18 +526,15 @@ const ICON_MAP: Record<string, FC<IconProps>> = {
   shibazuke:                 ShibazukeIcon,
   takuan:                    TakuanIcon,
   torshi:                    TorshiIcon,
-  // camelCase aliases kept for backward compatibility
-  ogorki:        OgorkiIcon,
-  romanianCauli: RomanianCauliflowerIcon,
   // Fermented drinks (DRINKS ids)
   kombucha:    KombuchaIcon,
-  waterKefir:  WaterKefirIcon,
+  'water-kefir': WaterKefirIcon,
   tepache:     TepacheIcon,
   kvass:       KvassIcon,
-  junTea:      JunTeaIcon,
-  gingerBeer:  GingerBeerIcon,
-  beetKvass:   BeetKvassIcon,
-  milkKefir:   MilkKefirIcon,
+  'jun-tea':     JunTeaIcon,
+  'ginger-beer': GingerBeerIcon,
+  'beet-kvass':  BeetKvassIcon,
+  'milk-kefir':  MilkKefirIcon,
 };
 
 /** A hand-drawn vegetable/ferment icon, looked up by ingredient name. @category Decorative */

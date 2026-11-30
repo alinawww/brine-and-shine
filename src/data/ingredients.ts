@@ -38,15 +38,15 @@ const RAW_INGREDIENTS: RawIngredient[] = [
   { id: 'cucumber',    name: 'Cucumbers',    brineDefault: 'salt',    cardType: 'custom', desc: 'The undisputed king of the pickle jar. Fermented in salt brine for that classic sour crunch.', tag: 'salt brine', suggestedSpices: ['dill-seed', 'garlic-cloves', 'black-peppercorns', 'mustard-seed-yellow'] },
   { id: 'carrot',      name: 'Carrots',      brineDefault: 'vinegar', cardType: 'custom', desc: 'Pickled carrots stay satisfyingly crunchy and turn sweet-sour in a few days.', tag: 'vinegar', suggestedSpices: ['coriander-seed', 'dill-weed', 'black-peppercorns', 'fresh-ginger'] },
   { id: 'jalapeno',    name: 'Jalapeños',    brineDefault: 'vinegar', cardType: 'custom', desc: 'Mellows the heat just enough — vinegar brine keeps the personality without the punch.', tag: 'vinegar', suggestedSpices: ['garlic-cloves', 'cumin-seed', 'black-peppercorns', 'red-pepper-flakes'] },
-  { id: 'redOnion',    name: 'Red Onion',    brineDefault: 'vinegar', cardType: 'custom', desc: 'Quick-pickled in vinegar — they turn a brilliant magenta in just an hour.', tag: 'vinegar', suggestedSpices: ['black-peppercorns', 'dill-weed', 'allspice-berries', 'fresh-ginger'] },
+  { id: 'red-onion',    name: 'Red Onion',    brineDefault: 'vinegar', cardType: 'custom', desc: 'Quick-pickled in vinegar — they turn a brilliant magenta in just an hour.', tag: 'vinegar', suggestedSpices: ['black-peppercorns', 'dill-weed', 'allspice-berries', 'fresh-ginger'] },
   { id: 'beet',        name: 'Beets',        brineDefault: 'salt',    cardType: 'custom', desc: 'Earthy and sweet, fermented in salt brine for a deep jewel-red that stains everything in the best way.', tag: 'salt brine', suggestedSpices: ['bay-leaf', 'caraway-seed', 'allspice-berries', 'cinnamon-stick'] },
-  { id: 'greenBean',   name: 'Green Beans',  brineDefault: 'salt',    cardType: 'custom', desc: '"Dilly beans" — salt-fermented, snappy, and garlicky. The pickle that disappears fastest at parties.', tag: 'salt brine', suggestedSpices: ['dill-seed', 'garlic-cloves', 'mustard-seed-yellow', 'red-pepper-flakes'] },
+  { id: 'green-bean',   name: 'Green Beans',  brineDefault: 'salt',    cardType: 'custom', desc: '"Dilly beans" — salt-fermented, snappy, and garlicky. The pickle that disappears fastest at parties.', tag: 'salt brine', suggestedSpices: ['dill-seed', 'garlic-cloves', 'mustard-seed-yellow', 'red-pepper-flakes'] },
   { id: 'cauliflower', name: 'Cauliflower',  brineDefault: 'vinegar', cardType: 'custom', desc: 'Porous florets soak up vinegar brine like a sponge. The crunch holds for weeks.', tag: 'vinegar', suggestedSpices: ['turmeric', 'mustard-seed-black', 'coriander-seed', 'red-pepper-flakes'] },
   { id: 'radish',      name: 'Radishes',     brineDefault: 'salt',    cardType: 'custom', desc: 'Salt-fermented radishes transform dramatically — peppery raw becomes mellow, tangy, a little sweet.', tag: 'salt brine', suggestedSpices: ['dill-weed', 'turmeric', 'fresh-ginger'] },
   { id: 'cabbage',     name: 'Cabbage',      brineDefault: 'salt',    cardType: 'custom', desc: 'The soul of fermented pickling. Salt brine is the only way — sauerkraut, kimchi, curtido all start here.', tag: 'salt brine', suggestedSpices: ['caraway-seed', 'dill-seed', 'bay-leaf', 'mustard-seed-yellow'] },
   { id: 'garlic',      name: 'Garlic',       brineDefault: 'salt',    cardType: 'custom', desc: 'Salt-fermented garlic mellows from sharp and pungent into something nutty and buttery. Patience required.', tag: 'salt brine', suggestedSpices: ['bay-leaf', 'fresh-ginger', 'juniper-berries', 'fennel-seed'] },
   { id: 'asparagus',   name: 'Asparagus',    brineDefault: 'vinegar', cardType: 'custom', desc: 'Elegant, crunchy spears in vinegar brine. Makes any bloody mary look like it came from a magazine.', tag: 'vinegar', suggestedSpices: ['dill-seed', 'garlic-cloves', 'dill-weed', 'black-peppercorns'] },
-  { id: 'bellPepper',  name: 'Bell Peppers', brineDefault: 'vinegar', cardType: 'custom', desc: 'Sweet, tangy, vibrantly colored in vinegar brine. Great on sandwiches, in salads, straight from the jar.', tag: 'vinegar', suggestedSpices: ['coriander-seed', 'cumin-seed', 'black-peppercorns', 'red-pepper-flakes'] },
+  { id: 'bell-pepper',  name: 'Bell Peppers', brineDefault: 'vinegar', cardType: 'custom', desc: 'Sweet, tangy, vibrantly colored in vinegar brine. Great on sandwiches, in salads, straight from the jar.', tag: 'vinegar', suggestedSpices: ['coriander-seed', 'cumin-seed', 'black-peppercorns', 'red-pepper-flakes'] },
 ]
 
 /** The duration tag follows the ingredient's default brine. */
@@ -269,15 +269,15 @@ const INGREDIENT_EMOJI: Record<string, string> = {
   cucumber: '🥒',
   carrot: '🥕',
   jalapeno: '🌶️',
-  redOnion: '🧅',
+  'red-onion': '🧅',
   beet: '🍠',
-  greenBean: '🫛',
+  'green-bean': '🫛',
   cauliflower: '🥦',
   radish: '🌸',
   cabbage: '🥬',
   garlic: '🧄',
   asparagus: '🌿',
-  bellPepper: '🫑',
+  'bell-pepper': '🫑',
 }
 
 export const ingredientsBySlug: Record<string, { name: string; emoji: string }> = {

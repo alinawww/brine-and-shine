@@ -204,7 +204,8 @@ export default function RecipeCard({
   const hasAdditional = additionalIngredients.length > 0;
   const additionalNames = additionalIngredients.map(id => {
     // Import inline to avoid circular dep — just title-case the id
-    return id.charAt(0).toUpperCase() + id.slice(1).replace(/([A-Z])/g, ' $1');
+    const words = id.replace(/-/g, ' ');
+    return words.charAt(0).toUpperCase() + words.slice(1);
   });
 
   return (

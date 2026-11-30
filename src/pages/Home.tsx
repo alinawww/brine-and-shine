@@ -1,14 +1,15 @@
 import { useState, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router';
 import { BackgroundDecor } from '../design-system/decor/BackgroundDecor';
 import { StepIllustration } from '../design-system/icons/StepIllustrations';
 import { wavySine } from '../components/wavySine';
 import { IngredientIcon } from '../design-system/icons/VeggieIcons';
-import { useWindowWidth } from '../hooks/useWindowWidth';
 import { useJars } from '../hooks/useJars';
 import { INGREDIENTS, READY_MADE, type GridItem } from '../data/ingredients';
 import { DRINKS, type Drink } from '../data/drinks';
 import { getFermentDays, getJarState } from '../domain/fermentation';
+import type { MetaFunction } from 'react-router';
+import { pageMeta, SITE_NAME } from '../seo/meta';
 
 // ── Helpers ─────────────────────────────────────────────────
 
@@ -51,13 +52,12 @@ function BubbleField({ variant }: { variant: 'dark' | 'light' | 'lime' }) {
 // ── Grid card ────────────────────────────────────────────────
 
 function GridCard({
-  item, index, isSelected, onNavigate, isMobile,
+  item, index, isSelected, onNavigate,
 }: {
   item: GridItem | Drink;
   index: number;
   isSelected: boolean;
   onNavigate: (id: string) => void;
-  isMobile: boolean;
 }) {
   const [hover, setHover] = useState(false);
 
@@ -99,11 +99,10 @@ function GridCard({
       onClick={() => onNavigate(item.id)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      className="rounded-[20px] p-4 md:rounded-[28px] md:p-[22px]"
       style={{
         position:     'relative',
         background:   bg,
-        borderRadius: isMobile ? 20 : 28,
-        padding:      isMobile ? 16 : 22,
         cursor:       'pointer',
         transform:    `rotate(${rotate}deg)${isSelected ? ' scale(1.04)' : ''}${hover ? ' translateY(-6px)' : ''}`,
         transition:   'all 280ms cubic-bezier(0.34,1.56,0.64,1)',
@@ -150,18 +149,17 @@ function GridCard({
       </div>
 
       {/* Name */}
-      <h3 style={{
-        fontFamily: 'var(--font-display)', fontSize: isMobile ? 20 : 26,
+      <h3 className="text-[20px] md:text-[26px]" style={{
+        fontFamily: 'var(--font-display)',
         color: textColor, margin: '0 0 8px', lineHeight: 1,
       }}>
         {item.name}
       </h3>
 
       {/* Description */}
-      <p style={{
-        fontFamily: 'var(--font-body)', fontSize: isMobile ? 12 : 13.5,
+      <p className="text-[12px] min-h-[44px] md:text-[13.5px] md:min-h-[58px]" style={{
+        fontFamily: 'var(--font-body)',
         color: mutedColor, lineHeight: 1.45, margin: '0 0 12px',
-        minHeight: isMobile ? 44 : 58,
       }}>
         {item.desc}
       </p>
@@ -171,10 +169,11 @@ function GridCard({
         {item.tags.map((tag, i) => (
           <span
             key={tag}
+            className="text-[9px] py-[3px] px-2 md:text-[10px] md:py-1 md:px-2.5"
             style={{
-              fontFamily: 'var(--font-body)', fontSize: isMobile ? 9 : 10, fontWeight: 700,
+              fontFamily: 'var(--font-body)', fontWeight: 700,
               textTransform: 'uppercase', letterSpacing: '0.08em',
-              padding: isMobile ? '3px 8px' : '4px 10px', borderRadius: 999,
+              borderRadius: 999,
               background: isReadyMade
                 ? (i === 0 ? '#2A1A4E' : 'rgba(42,26,78,0.15)')
                 : (i === 0 ? '#D4E842' : (isSalt ? 'rgba(253,244,227,0.12)' : 'rgba(122,90,158,0.12)')),
@@ -352,21 +351,20 @@ function ProcessBannerCarousel() {
   );
 }
 
-function ProcessBanner({ isMobile }: { isMobile: boolean }) {
+function ProcessBanner() {
   return (
-    <div style={{
+    <div className="pt-8 px-5 pb-9 md:pt-10 md:px-8 md:pb-12" style={{
       width: '100%',
       background: '#FFF7E6',
       border: '2px dashed rgba(42,26,78,0.16)',
       borderRadius: 28,
-      padding: isMobile ? '32px 20px 36px' : '40px 32px 48px',
       position: 'relative',
       marginBottom: 8,
     }}>
-      {isMobile ? (
+      <div className="md:hidden">
         <ProcessBannerCarousel />
-      ) : (
-        <>
+      </div>
+      <div className="hidden md:block">
           {/* Wavy connector — sits behind the step cards */}
           <div style={{
             position: 'absolute', left: '8%', right: '8%',
@@ -393,8 +391,7 @@ function ProcessBanner({ isMobile }: { isMobile: boolean }) {
               <StepCard key={step.id} step={step} index={i} />
             ))}
           </div>
-        </>
-      )}
+      </div>
     </div>
   );
 }
@@ -443,13 +440,18 @@ function SortToggle({ sort, setSort }: { sort: SortKey; setSort: (s: SortKey) =>
 
 const ALL_ITEMS: GridItem[] = [...INGREDIENTS, ...READY_MADE];
 
+export const meta: MetaFunction = () => pageMeta({
+  title: SITE_NAME,
+  description: "Pickling and fermentation guides for cucumbers, cabbage, kombucha and more: brine ratios, spice blends, and honest timelines. Build a jar and track it day by day.",
+  path: '/',
+});
+
 export default function Home() {
   const navigate = useNavigate();
   const [selected,    setSelected]    = useState<string | null>(null);
   const [sort,        setSort]        = useState<SortKey>('az');
   const [drinkSort,   setDrinkSort]   = useState<SortKey>('az');
   const [brineFilter, setBrineFilter] = useState<'salt' | 'vinegar' | 'readymade' | null>(null);
-  const isMobile = useWindowWidth() < 768;
   const { jars } = useJars();
   const now = new Date();
   const activeJars = jars.filter(j => getJarState(j, now).phase !== 'eaten').length;
@@ -490,21 +492,18 @@ export default function Home() {
     <div style={{ position: 'relative', minHeight: '100vh' }}>
       <BackgroundDecor />
 
-      <div style={{
+      <div className="pt-[60px] px-5 pb-[60px] md:pt-24 md:px-14 md:pb-20" style={{
         position: 'relative', zIndex: 1, maxWidth: 1440, margin: '0 auto',
-        padding: isMobile ? '60px 20px 60px' : '96px 56px 80px',
       }}>
 
         {/* ── Hero ── */}
-        <section style={{
+        <section className="grid-cols-1 md:grid-cols-[1.5fr_1fr]" style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : '1.5fr 1fr',
           gap: 40, marginBottom: 60, alignItems: 'start',
         }}>
           <div>
-            <h1 style={{
+            <h1 className="text-[clamp(48px,12vw,132px)] md:text-[clamp(56px,7vw,112px)]" style={{
               fontFamily: 'var(--font-display)',
-              fontSize: isMobile ? 'clamp(48px, 12vw, 132px)' : 'clamp(56px, 7vw, 112px)',
               lineHeight: 0.95, letterSpacing: '0.005em',
               color: '#2A1A4E', margin: '0 0 24px',
             }}>
@@ -522,7 +521,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24, paddingTop: 20, width: isMobile ? '100%' : 'fit-content' }}>
+          <div className="w-full md:w-fit" style={{ display: 'flex', flexDirection: 'column', gap: 24, paddingTop: 20 }}>
             <button
               onClick={onSurprise}
               style={{
@@ -567,23 +566,21 @@ export default function Home() {
               }}>roll the jar</span>
             </button>
 
-            <div style={{
-              display: 'flex', gap: 24,
-              padding: isMobile ? '12px 16px' : '18px 24px', borderRadius: 18,
+            <div className="py-3 px-4 justify-start text-left md:py-[18px] md:px-6 md:justify-end md:text-right" style={{
+              display: 'flex', gap: 24, borderRadius: 18,
               border: '1px dashed rgba(196,168,232,0.4)',
               background: 'rgba(42,26,78,0.04)',
-              justifyContent: isMobile ? 'flex-start' : 'flex-end',
               alignItems: 'center'
             }}>
-              <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
+              <div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#2A1A4E', lineHeight: 1 }}>{INGREDIENTS.length}</div>
                 <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.10em', color: '#7A5A9E' }}>pickles</div>
               </div>
-              <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
+              <div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#2A1A4E', lineHeight: 1 }}>{READY_MADE.length}</div>
                 <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.10em', color: '#7A5A9E' }}>classics</div>
               </div>
-              <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
+              <div>
                 <Link to="/jars" style={{ textDecoration: 'none', display: 'inline-block' }}>
                   <div style={{
                     background: '#D4E842', borderRadius: 10,
@@ -601,16 +598,10 @@ export default function Home() {
         </section>
 
         {/* ── Process Banner ── */}
-        <ProcessBanner isMobile={isMobile} />
+        <ProcessBanner />
 
         {/* ── Section header ── */}
-        <div style={{
-          display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'flex-start' : 'center',
-          gap: isMobile ? 8 : 20,
-          paddingTop: 40, marginBottom: 20,
-        }}>
+        <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-5" style={{ paddingTop: 40, marginBottom: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div>
               <p style={{
@@ -629,13 +620,11 @@ export default function Home() {
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 42, color: '#2A1A4E', margin: 0, lineHeight: 1 }}>All Pickles</h2>
             </div>
           </div>
-          {!isMobile && (
-            <svg width="260" height="20" viewBox="0 0 260 20" fill="none" aria-hidden="true" style={{ flex: 1, maxWidth: 260 }}>
-              <path d="M0 10 Q32 2 65 10 Q98 18 130 10 Q162 2 195 10 Q228 18 260 10" stroke="#C4A8E8" strokeWidth="2" />
-            </svg>
-          )}
+          <svg className="hidden md:block" width="260" height="20" viewBox="0 0 260 20" fill="none" aria-hidden="true" style={{ flex: 1, maxWidth: 260 }}>
+            <path d="M0 10 Q32 2 65 10 Q98 18 130 10 Q162 2 195 10 Q228 18 260 10" stroke="#C4A8E8" strokeWidth="2" />
+          </svg>
           {/* Filter pills */}
-          <div style={{ display: 'flex', gap: 8, marginLeft: isMobile ? 0 : 'auto', flexWrap: 'wrap' }}>
+          <div className="md:ml-auto" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {([
               { key: 'salt',      label: '● Salt Brine',    bg: '#2A1A4E', color: '#FDF4E3', border: 'none' },
               { key: 'vinegar',   label: '● Vinegar Brine', bg: '#FDF4E3', color: '#2A1A4E', border: '1.5px solid rgba(42,26,78,0.15)' },
@@ -664,8 +653,7 @@ export default function Home() {
 
         {/* ── Grid ── */}
         <section
-          className="bs-grid"
-          style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: isMobile ? 14 : 22 }}
+          className="bs-grid grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-[22px]"
         >
           {sortedItems.map((item, i) => (
             <GridCard
@@ -674,19 +662,12 @@ export default function Home() {
               index={i}
               isSelected={selected === item.id}
               onNavigate={id => navigate(`/ingredient/${id}`)}
-              isMobile={isMobile}
             />
           ))}
         </section>
 
         {/* ── Drinks section header ── */}
-        <div style={{
-          display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'flex-start' : 'center',
-          gap: isMobile ? 8 : 20,
-          paddingTop: 56, marginBottom: 20,
-        }}>
+        <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-5" style={{ paddingTop: 56, marginBottom: 20 }}>
           <div>
             <p style={{
               fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
@@ -703,11 +684,9 @@ export default function Home() {
             </p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 42, color: '#2A1A4E', margin: 0, lineHeight: 1 }}>All Drinks</h2>
           </div>
-          {!isMobile && (
-            <svg width="260" height="20" viewBox="0 0 260 20" fill="none" aria-hidden="true" style={{ flex: 1, maxWidth: 260 }}>
-              <path d="M0 10 Q32 2 65 10 Q98 18 130 10 Q162 2 195 10 Q228 18 260 10" stroke="#C4A8E8" strokeWidth="2" />
-            </svg>
-          )}
+          <svg className="hidden md:block" width="260" height="20" viewBox="0 0 260 20" fill="none" aria-hidden="true" style={{ flex: 1, maxWidth: 260 }}>
+            <path d="M0 10 Q32 2 65 10 Q98 18 130 10 Q162 2 195 10 Q228 18 260 10" stroke="#C4A8E8" strokeWidth="2" />
+          </svg>
         </div>
 
         {/* ── Drinks sort toggle ── */}
@@ -715,8 +694,7 @@ export default function Home() {
 
         {/* ── Drinks grid ── */}
         <section
-          className="bs-grid"
-          style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: isMobile ? 14 : 22 }}
+          className="bs-grid grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-[22px]"
         >
           {sortedDrinks.map((drink, i) => (
             <GridCard
@@ -725,7 +703,6 @@ export default function Home() {
               index={i}
               isSelected={selected === drink.id}
               onNavigate={id => navigate(`/drink/${id}`)}
-              isMobile={isMobile}
             />
           ))}
         </section>

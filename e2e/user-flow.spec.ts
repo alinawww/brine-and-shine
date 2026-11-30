@@ -171,7 +171,7 @@ test.describe('Brine & Shine — full user flow', () => {
 
     // Pick Red Onion card
     await page.locator('article').filter({ hasText: 'Red Onion' }).first().click();
-    await expect(page).toHaveURL('/ingredient/redOnion');
+    await expect(page).toHaveURL('/ingredient/red-onion');
     await expect(page.locator('h1')).toHaveText('Red Onion');
 
     // Guide has brine section and CTA
@@ -179,7 +179,7 @@ test.describe('Brine & Shine — full user flow', () => {
 
     // Build a jar
     await page.getByRole('button', { name: /start a jar of red onion/i }).click();
-    await expect(page).toHaveURL(/\/build\/redOnion/);
+    await expect(page).toHaveURL(/\/build\/red-onion/);
 
     // Ingredient is locked
     await expect(page.getByText('(primary)')).toBeVisible();

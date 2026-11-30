@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jars
+
+Sitemap: https://brinenshine.com/sitemap.xml

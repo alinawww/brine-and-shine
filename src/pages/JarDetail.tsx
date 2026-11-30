@@ -1,20 +1,22 @@
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router';
 import { useJars } from '../hooks/useJars';
 import { ingredientsBySlug, READY_MADE } from '../data/ingredients';
 import StatusBadge from '../components/StatusBadge';
 import { getScaledRecipe } from '../utils/scaleRecipe';
 import { spicesBySlug } from '../data/spices';
-import { useWindowWidth } from '../hooks/useWindowWidth';
 import { FermentationProgress } from '../components/FermentationProgress';
 import { MEAL_PAIRINGS, DEFAULT_PAIRINGS } from '../data/mealPairings';
 import { getJarState } from '../domain/fermentation';
 import { formatStartDate } from '../domain/startDate';
+import type { MetaFunction } from 'react-router';
+import { pageMeta } from '../seo/meta';
+
+export const meta: MetaFunction = () => pageMeta({ title: 'Your jar', noindex: true });
 
 export default function JarDetail() {
   const { id } = useParams<{ id: string }>();
   const { jars, deleteJar } = useJars();
   const navigate = useNavigate();
-  const isMobile = useWindowWidth() < 768;
 
   const jar = jars.find(j => j.id === id);
 
@@ -288,9 +290,8 @@ export default function JarDetail() {
           }}>
             What's good for you 🌿
           </h2>
-          <div style={{
+          <div className="grid-cols-1 md:grid-cols-2" style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
             gap: 12,
           }}>
             {allBenefits.map((benefit, i) => (
@@ -413,9 +414,8 @@ export default function JarDetail() {
         }}>
           {pairings.note}
         </p>
-        <div style={{
+        <div className="grid-cols-1 md:grid-cols-3" style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
           gap: 14,
         }}>
           {pairings.meals.map((meal, i) => (

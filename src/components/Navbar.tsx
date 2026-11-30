@@ -1,5 +1,4 @@
-import { useLocation } from 'react-router-dom';
-import { useWindowWidth } from '../hooks/useWindowWidth';
+import { useLocation } from 'react-router';
 import { AppHeader } from '../design-system';
 import { NotificationBell } from './NotificationBell';
 
@@ -10,8 +9,6 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const { pathname } = useLocation();
-  const width = useWindowWidth();
-  const isMobile = width < 768;
 
   const logo = (
     <>
@@ -36,9 +33,8 @@ export function Navbar() {
         <circle cx="28.6" cy="6.6" r="0.7" fill="#D4E842" />
         <circle cx="29" cy="24" r="0.7" fill="#F4845A" />
       </svg>
-      <span style={{
-        fontFamily: 'var(--font-display)', fontSize: isMobile ? 20 : 30, color: '#2A1A4E', lineHeight: 1,
-        display: width < 400 ? 'none' : 'inline',
+      <span className="hidden min-[400px]:inline text-[20px] md:text-[30px]" style={{
+        fontFamily: 'var(--font-display)', color: '#2A1A4E', lineHeight: 1,
         whiteSpace: 'nowrap',
       }}>
         Brine <em style={{ color: '#F4845A', fontStyle: 'normal' }}>&</em> Shine
